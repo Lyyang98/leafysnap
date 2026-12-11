@@ -37,7 +37,7 @@ RIME_DIR = os.path.dirname(HERE)
 
 
 def _find_weasel_dir():
-    """自动定位小狼毫安装目录（装在哪台机器都能跑）。
+    r"""自动定位小狼毫安装目录（装在哪台机器都能跑）。
 
     查找顺序：环境变量 WEASEL_DIR → Program Files\Rime\weasel-* →
     %LOCALAPPDATA%\Programs → 注册表卸载项。返回含 rime.dll 的最高版本目录。
@@ -369,7 +369,7 @@ def main(argv=None):
 
     # ---------- 1. 方案与简体 ----------
     sid = engine.session()
-    record("默认方案是 zh_en（中英混输）", engine.schema_of(sid) == "zh_en",
+    record("默认方案是 leafysnap（中英混输）", engine.schema_of(sid) == "leafysnap",
            "当前：%s" % engine.schema_of(sid))
     engine.type(sid, "women")
     ctx = engine.context(sid) or {"cands": [], "n": 0, "preview": ""}
@@ -419,25 +419,30 @@ def main(argv=None):
         record(label, expect in cands, show(cands, limit))
         engine.destroy(sid)
 
-    # ---------- 5. 联想词 ----------
-    # 说明：predict-zhs.db 的词头都是「单字」，所以联想只在一个字上屏后触发，
-    #       上屏整词不会联想——这是上游词库的设计，不是配置问题。
+    # ---------- 5. 联想词（已彻底移除）----------
+    # 需求：上屏之后不要再弹「预测下一个词」的候选，否则紧接着输入数字会被联想列表挡住。
     sid = engine.session()
-    has_switch = engine.get_option(sid, "prediction")
-    record("联想开关 prediction 默认开启", has_switch, "get_option(prediction)=%s" % has_switch)
+    still_has = engine.get_option(sid, "prediction")
+    record("联想开关 prediction 已移除", not still_has, "get_option(prediction)=%s" % still_has)
     engine.type(sid, "wo")
     engine.type(sid, " ")          # 注意：空格要传 " "，不是 "space"（后者会被当成字母）
     committed = engine.commit(sid)
-    record("联想 · 上屏单字「我」", committed == "我", "实际上屏：%r" % committed)
+    record("上屏单字「我」", committed == "我", "实际上屏：%r" % committed)
     ctx = engine.context(sid)
     pred = ctx["cands"] if ctx else []
-    # 词库里存的是「接续部分」：选「们」上屏后即为「我们」
-    record("联想 · 上屏后自动给出后续候选（们/见/行我素…）",
-           "们" in pred or "见" in pred, show(pred, limit) or "（无候选）")
+    record("上屏后不再出现联想候选", not pred, show(pred, limit) or "（无候选）")
+    # 上屏后直接敲数字：Rime 不该接管这个键，数字应由应用原样输入
+    engine.type(sid, "1")
+    ctx = engine.context(sid)
+    after_digit = ctx["cands"] if ctx else []
+    digit_commit = engine.commit(sid)
+    record("上屏后按数字不被候选吃掉（键交给应用）",
+           not after_digit and digit_commit == "",
+           "候选：%s；Rime 上屏：%r" % (show(after_digit, limit) or "无", digit_commit))
     engine.destroy(sid)
 
-    # ---------- 6. 中英混输方案 zh_en ----------
-    ZH = "zh_en"
+    # ---------- 6. 中英混输方案 leafysnap ----------
+    ZH = "leafysnap"
 
     def probe(keys, schema=ZH, commit=None):
         sid = engine.session(schema)
@@ -454,10 +459,10 @@ def main(argv=None):
 
     used, _, _ = probe("a")
     if used != ZH:
-        record("中英混输方案 zh_en 可用", False,
-               "选不到 zh_en（当前 %s）。先生成并部署：python tools/make_mixed_schema.py" % used)
+        record("中英混输方案 leafysnap 可用", False,
+               "选不到 leafysnap（当前 %s）。先生成并部署：python tools/make_mixed_schema.py" % used)
     else:
-        record("中英混输方案 zh_en 可用", True, "方案：zh_en（中英混输）")
+        record("中英混输方案 leafysnap 可用", True, "方案：leafysnap（中英混输）")
 
         # 中文：模糊音
         for keys, expect in [("zongguo", "中国"), ("sanghai", "上海"),
@@ -537,5 +542,6 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
 

@@ -23,6 +23,12 @@ param(
 
 $ErrorActionPreference = 'Continue'
 
+# 控制台是 cmd 拉起来的，这里自己把输出编码设成 UTF-8，中文才不会乱码
+try {
+    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+    $OutputEncoding = [Console]::OutputEncoding
+} catch { }
+
 if (-not $Log) {
     $here = Split-Path -Parent $PSCommandPath
     if (-not $here) { $here = $env:LOCALAPPDATA + '\leafysnap' }
@@ -147,7 +153,7 @@ try {
 
     # ---- 3. 重新部署 ----
     $deployer = Join-Path $weaselDir 'WeaselDeployer.exe'
-    $prism = Join-Path $TargetDir 'build\zh_en.prism.bin'
+    $prism = Join-Path $TargetDir 'build\leafysnap.prism.bin'
     $before = $null
     if (Test-Path -LiteralPath $prism) { $before = (Get-Item -LiteralPath $prism).LastWriteTimeUtc }
 

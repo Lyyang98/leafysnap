@@ -2,107 +2,58 @@
   "domains": [
     {
       "name": "ai",
-      "title": "人工智能",
+      "title": "人工智能 · 开源术语表+补充",
       "enabled": true,
-      "weight": 650,
-      "entries": 98,
+      "weight": 600,
+      "entries": 529,
       "file": "domain_dicts/ai.dict.yaml",
       "mount": "domain_dicts/ai",
       "sources": [
+        "domain_dicts/sources/ai_glossary.txt",
         "domain_dicts/sources/ai.txt"
       ],
-      "imported_at": "2026-12-11T09:55:08"
-    },
-    {
-      "name": "arc_raiders",
-      "title": "弧光猎人·中文",
-      "enabled": true,
-      "weight": 750,
-      "entries": 109,
-      "file": "domain_dicts/arc_raiders.dict.yaml",
-      "mount": "domain_dicts/arc_raiders",
-      "sources": [
-        "domain_dicts/sources/arc_raiders.txt"
-      ],
-      "imported_at": "2026-12-11T09:55:04"
-    },
-    {
-      "name": "arc_raiders_en",
-      "title": "弧光猎人·英文",
-      "enabled": true,
-      "weight": 700,
-      "entries": 50,
-      "file": "domain_dicts/arc_raiders_en.dict.yaml",
-      "mount": "domain_dicts/arc_raiders_en",
-      "sources": [
-        "domain_dicts/sources/arc_raiders_en.txt"
-      ],
-      "imported_at": "2026-12-11T09:55:04"
+      "imported_at": "2026-12-11T14:37:43"
     },
     {
       "name": "finance",
-      "title": "金融/财经",
+      "title": "财经 · THUOCL+补充",
       "enabled": true,
       "weight": 600,
-      "entries": 122,
+      "entries": 297,
       "file": "domain_dicts/finance.dict.yaml",
       "sources": [
+        "domain_dicts/sources/thuocl_caijing.txt",
         "domain_dicts/sources/finance.txt"
       ],
-      "imported_at": "2026-12-11T00:51:52"
+      "imported_at": "2026-12-11T14:39:58",
+      "mount": "domain_dicts/finance"
     },
     {
       "name": "it",
-      "title": "计算机/网络/编程",
+      "title": "信息技术 · THUOCL+补充",
       "enabled": true,
       "weight": 600,
-      "entries": 179,
+      "entries": 268,
       "file": "domain_dicts/it.dict.yaml",
       "sources": [
+        "domain_dicts/sources/thuocl_it.txt",
         "domain_dicts/sources/it.txt"
       ],
-      "imported_at": "2026-12-11T00:51:51"
+      "imported_at": "2026-12-11T14:39:58",
+      "mount": "domain_dicts/it"
     },
     {
-      "name": "lol",
-      "title": "英雄联盟",
+      "name": "law",
+      "title": "法律 · THUOCL",
       "enabled": true,
-      "weight": 800,
-      "entries": 407,
-      "file": "domain_dicts/lol.dict.yaml",
-      "mount": "domain_dicts/lol",
+      "weight": 600,
+      "entries": 396,
+      "file": "domain_dicts/law.dict.yaml",
+      "mount": "domain_dicts/law",
       "sources": [
-        "domain_dicts/sources/lol_champions.txt",
-        "domain_dicts/sources/lol_terms.txt"
+        "domain_dicts/sources/thuocl_law.txt"
       ],
-      "imported_at": "2026-12-11T10:07:16"
-    },
-    {
-      "name": "lol_en",
-      "title": "英雄联盟·英文",
-      "enabled": true,
-      "weight": 750,
-      "entries": 199,
-      "file": "domain_dicts/lol_en.dict.yaml",
-      "mount": "domain_dicts/lol_en",
-      "sources": [
-        "domain_dicts/sources/lol_en.txt",
-        "domain_dicts/sources/lol_en_terms.txt"
-      ],
-      "imported_at": "2026-12-11T09:58:51"
-    },
-    {
-      "name": "lol_items",
-      "title": "英雄联盟·装备",
-      "enabled": true,
-      "weight": 420,
-      "entries": 515,
-      "file": "domain_dicts/lol_items.dict.yaml",
-      "mount": "domain_dicts/lol_items",
-      "sources": [
-        "domain_dicts/sources/lol_items.txt"
-      ],
-      "imported_at": "2026-12-11T09:58:51"
+      "imported_at": "2026-12-11T14:39:58"
     },
     {
       "name": "mech",
@@ -119,28 +70,30 @@
     },
     {
       "name": "medical",
-      "title": "医学/临床",
+      "title": "医学 · THUOCL+补充",
       "enabled": true,
       "weight": 600,
-      "entries": 125,
+      "entries": 392,
       "file": "domain_dicts/medical.dict.yaml",
       "sources": [
+        "domain_dicts/sources/thuocl_medical.txt",
         "domain_dicts/sources/medical.txt"
       ],
-      "imported_at": "2026-12-11T00:51:51"
+      "imported_at": "2026-12-11T14:39:58",
+      "mount": "domain_dicts/medical"
     },
     {
       "name": "net_slang",
-      "title": "网络用语",
+      "title": "网络流行语 · 维基/fcitx5",
       "enabled": true,
       "weight": 700,
-      "entries": 102,
+      "entries": 423,
       "file": "domain_dicts/net_slang.dict.yaml",
       "mount": "domain_dicts/net_slang",
       "sources": [
-        "domain_dicts/sources/net_slang.txt"
+        "domain_dicts/sources/web_slang.txt"
       ],
-      "imported_at": "2026-12-11T09:55:04"
+      "imported_at": "2026-12-11T14:37:03"
     },
     {
       "name": "se",

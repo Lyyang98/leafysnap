@@ -156,7 +156,7 @@ def main(argv=None):
                  "-- 拼音音节表（含 ü 的 v 写法），用于判断「输入像不像拼音」\n",
                  [" ".join(syls)])
 
-    # ---- 英文词库：给 zh_en 挂一个独立的 script_translator ----
+    # ---- 英文词库：给 leafysnap 挂一个独立的 script_translator ----
     # 词典的「编码」就是单词本身，prism 里因此只有英文词。
     # 打 meetingyaodue 时，它能匹配出「meeting」这个前缀重音，
     # 生成一个只覆盖前 7 个字母的候选 —— 选中就上屏 meeting，后面的继续打。

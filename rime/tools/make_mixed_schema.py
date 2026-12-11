@@ -4,13 +4,14 @@
 中英混输方案生成器
 ==================
 
-以雾凇拼音 rime_ice.schema.yaml 为基底，生成 zh_en.schema.yaml：
+以雾凇拼音 rime_ice.schema.yaml 为基底，生成 leafysnap.schema.yaml：
 
-  1. 方案标识改成 zh_en /「中英混输」（共用 rime_ice 词库，不另建词库）
+  1. 方案标识改成 leafysnap /「LeafySnap」（共用 rime_ice 词库，不另建词库）
   2. 打开中文模糊音（拼音混淆），默认 common 档
   3. 挂上英文识别器 lua_translator@*en_assist（补全 + 键盘误打纠正）
-  4. 挂上联想词 predictor / predict_translator
-  5. 新增开关：联想、英文识别
+  4. 新增开关：英文识别
+  5. 不挂联想词（predictor / predict_translator）：上屏后不再弹预测候选，
+     避免紧接着输入数字时被联想列表挡住
 
 用法：
     python tools/make_mixed_schema.py                  # 默认 common 模糊音
@@ -34,17 +35,17 @@ except Exception:
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
 SRC = os.path.join(ROOT, "rime_ice.schema.yaml")
-DST = os.path.join(ROOT, "zh_en.schema.yaml")
+DST = os.path.join(ROOT, "leafysnap.schema.yaml")
 
 SCHEMA_BLOCK = """schema:
-  schema_id: zh_en
-  name: 中英混输
+  schema_id: leafysnap
+  name: LeafySnap
   version: "2026-12-11"
   author:
     - Dvel
     - 定制（雾凇拼音派生）
   description: |
-    中英混输 · 全拼
+    LeafySnap · 中英混输 · 全拼
     中文：拼音模糊音（平翘舌 / 前后鼻音 / n-l / f-h）
     英文：单词补全 + 键盘相邻键误打纠正
     基底：雾凇拼音 https://github.com/iDvel/rime-ice
@@ -53,10 +54,7 @@ SCHEMA_BLOCK = """schema:
     - radical_pinyin  # 部件拆字，反查及辅码
     - enword          # 英文单词词库（中英混排切分用）"""
 
-SWITCHES = """  - name: prediction
-    states: [ 联想·关, 联想·开 ]
-    reset: 1
-  - name: en_assist
+SWITCHES = """  - name: en_assist
     states: [ 英·关, 英·开 ]
     reset: 1"""
 
@@ -113,12 +111,6 @@ CONFIG_BLOCK = """
 # 中英混输 · 定制配置
 ########################################################################
 
-# 联想词（上屏单字后预测下一个字词）；词库文件：predict-zhs.db
-predictor:
-  db: predict-zhs.db
-  max_candidates: 5
-  max_iterations: 2
-
 # 英文识别器（lua/en_assist.lua）
 en_assist:
   min_len: 2            # 至少几个字母才出手
@@ -153,7 +145,7 @@ def block_end(lines, start, indent_test):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="生成中英混输方案 zh_en.schema.yaml")
+    parser = argparse.ArgumentParser(description="生成中英混输方案 leafysnap.schema.yaml")
     parser.add_argument("--fuzzy", choices=["common", "full", "none"], default="common",
                         help="中文模糊音档位（默认 common）")
     args = parser.parse_args(argv)
@@ -190,11 +182,11 @@ def main(argv=None):
 
     # ---------- 3. processors ----------
     i = expect(lambda l: l.rstrip() == "  processors:", "engine/processors:")
-    lines.insert(i + 1, "    - predictor" + " " * 20 + "# 联想词")
+    # 不挂 predictor：上屏后不再弹联想词
 
     # ---------- 4. translators ----------
     i = expect(lambda l: l.rstrip() == "  translators:", "engine/translators:")
-    lines.insert(i + 1, "    - predict_translator" + " " * 10 + "# 联想词")
+    # 不挂 predict_translator：同上
 
     # 英文单词库翻译器：prism 里只有英文词本身，
     # 所以 meetingyaodue 能被识别出「meeting」这个前缀，生成只覆盖前 7 个字母的候选。
@@ -211,15 +203,14 @@ def main(argv=None):
     # 多个方案共用 rime_ice 词库时，必须各用各的 prism 名字，否则会互相覆盖拼写索引
     i = expect(lambda l: l.strip().startswith("dictionary: rime_ice")
                and not l.startswith("    "), "translator/dictionary: rime_ice")
-    lines.insert(i + 1, "  prism: zh_en" + " " * 12 + "# 独立拼写索引，避免与 rime_ice 方案互相覆盖")
+    lines.insert(i + 1, "  prism: leafysnap" + " " * 12 + "# 独立拼写索引，避免与 rime_ice 方案互相覆盖")
 
-    # 快捷键：Ctrl+Shift+E 开关英文识别，Ctrl+Shift+P 开关联想
+    # 快捷键：Ctrl+Shift+E 开关英文识别
     i = expect(lambda l: l.strip().startswith("search:") and l.startswith("  "),
                "key_binder/search")
     lines[i + 1:i + 1] = [
         "  bindings:",
         "    - { when: always, toggle: en_assist, accept: Control+Shift+e }   # 英·开/关",
-        "    - { when: always, toggle: prediction, accept: Control+Shift+p }  # 联想·开/关",
     ]
 
     # ---------- 5. 模糊音 ----------
@@ -236,7 +227,7 @@ def main(argv=None):
         "# encoding: utf-8\n"
         "#\n"
         "# 本文件由 tools/make_mixed_schema.py 生成（基底：雾凇拼音 rime_ice.schema.yaml）\n"
-        "# 直接改这里会被下次生成覆盖：要改就改脚本，或改 zh_en.custom.yaml 打补丁。\n"
+        "# 直接改这里会被下次生成覆盖：要改就改脚本，或改 leafysnap.custom.yaml 打补丁。\n"
         "# 模糊音档位：%s\n"
         "#\n"
         "\n"

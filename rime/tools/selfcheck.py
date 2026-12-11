@@ -53,7 +53,7 @@ def main():
         raise SystemExit("还没有 build/ 目录，请先重新部署。")
 
     default = read("default.yaml")
-    mixed = read("zh_en.schema.yaml")
+    mixed = read("leafysnap.schema.yaml")
     pure = read("rime_ice.schema.yaml")
     weasel = read("weasel.yaml")
 
@@ -61,17 +61,17 @@ def main():
         raise SystemExit("build/ 里缺少方案文件，请在托盘菜单点一次「重新部署」。")
 
     print("== 方案列表 ==")
-    check("默认方案是 zh_en（中英混输）",
-          has(default, r"schema_list:\s*\n\s*-\s*schema:\s*zh_en"))
-    check("rime_ice（纯中文）仍保留", has(default, r"-\s*schema:\s*rime_ice"))
+    check("默认方案是 leafysnap（中英混输）",
+          has(default, r"schema_list:\s*\n\s*-\s*schema:\s*leafysnap"))
+    check("方案列表里有 leafysnap", has(default, r"schema:\s*leafysnap"))
     check("候选数 page_size = 7", has(default, r"page_size:\s*7\b"))
 
     print("\n== 中英混输 · 中文侧 ==")
     check("模糊音已开（平翘舌 zh/z）", has(mixed, r"derive/\^\(\[zcs\]\)h/\$1/"))
     check("模糊音已开（n/l）", has(mixed, r"derive/\^n/l/"))
     check("模糊音已开（前后鼻音 in/ing）", has(mixed, r"derive/in\$/ing/"))
-    check("独立拼写索引 prism: zh_en", has(mixed, r"^  prism:\s*zh_en"))
-    for name in ("zh_en.prism.bin", "rime_ice.prism.bin"):
+    check("独立拼写索引 prism: leafysnap", has(mixed, r"^  prism:\s*leafysnap"))
+    for name in ("leafysnap.prism.bin", "rime_ice.prism.bin"):
         p = os.path.join(BUILD, name)
         check("%s 存在" % name, os.path.exists(p),
               "%.0f KB" % (os.path.getsize(p) / 1024) if os.path.exists(p) else "缺失")
@@ -86,7 +86,7 @@ def main():
               "%.0f KB" % (os.path.getsize(f) / 1024) if os.path.exists(f) else "缺失")
 
     print("\n== 中英混排切分（enword）==")
-    check("zh_en 挂了 script_translator@enword",
+    check("leafysnap 挂了 script_translator@enword",
           has(mixed, r"script_translator@enword"))
     check("enword 配置块指向 enword 词库",
           has(mixed, r"^enword:\s*\n(?:\s+.*\n)*?\s+dictionary:\s*enword"))
@@ -102,16 +102,17 @@ def main():
 
     print("\n== 开关与快捷键 ==")
     check("快捷键 英·开/关（Ctrl+Shift+E）", has(mixed, r"toggle:\s*en_assist"))
-    check("快捷键 联想·开/关（Ctrl+Shift+P）", has(mixed, r"toggle:\s*prediction"))
+    check("联想快捷键已移除（Ctrl+Shift+P 不再占用）", not has(mixed, r"toggle:\s*prediction"))
 
-    print("\n== 联想 / Emoji（两个方案都有）==")
-    for label, text in (("zh_en", mixed), ("rime_ice", pure)):
-        check("%s 有 predictor" % label,
-              has(text, r"^\s*-\s*\"?predictor\"?$") and has(text, r"db:\s*\"?predict-"))
-    check("prediction 开关已注册", has(mixed, r"name: prediction"))
-    db = os.path.join(ROOT, "predict-zhs.db")
-    check("predict-zhs.db 就在用户目录", os.path.exists(db),
-          "%.0f KB" % (os.path.getsize(db) / 1024) if os.path.exists(db) else "缺失")
+    print("\n== 联想（已彻底移除）/ Emoji ==")
+    for label, text in (("leafysnap", mixed), ("rime_ice", pure)):
+        check("%s 没有挂 predictor" % label,
+              not has(text, r"^\s*-\s*\"?predictor\"?$"),
+              "仍有 predictor 挂载" if has(text, r"^\s*-\s*\"?predictor\"?$") else "")
+        check("%s 没有挂 predict_translator" % label,
+              not has(text, r"^\s*-\s*\"?predict_translator\"?$"))
+    check("prediction 开关已注销", not has(mixed, r"name:\s*prediction"))
+    check("没有 predictor 配置块", not has(mixed, r"^predictor:", ))
     check("emoji 转换配置 emoji.json", has(mixed, r'opencc_config:\s*"?emoji\.json"?'))
     missing = [k for k in ("vbq", "vsh", "vemj", "vsp", "vcl", "vwp", "vfu")
                if not has(mixed, r"^\s{4}%s:\s*\[" % k)]

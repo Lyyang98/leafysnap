@@ -28,6 +28,7 @@
 """
 
 import argparse
+import re
 import math
 import os
 import sys
@@ -55,8 +56,8 @@ W_MIN, W_MAX = 200, 1000
 
 
 def load_main_words():
-    """主词库里已有的词（用来去重）"""
-    words = set()
+    """主词库里已有的词（用来去重）＋已有的单字（用来判断能不能自动注音）"""
+    words, chars = set(), set()
     for name in ("8105", "base", "ext", "tencent", "others"):
         path = os.path.join(CN_DICTS, name + ".dict.yaml")
         if not os.path.exists(path):
@@ -73,8 +74,10 @@ def load_main_words():
                 w = line.split("\t")[0].strip()
                 if w:
                     words.add(w)
-        print("  读了 %-12s 累计 %d 个已知词" % (name, len(words)))
-    return words
+                    if len(w) == 1:
+                        chars.add(w)
+        print("  读了 %-12s 累计 %d 个已知词、%d 个单字" % (name, len(words), len(chars)))
+    return words, chars
 
 
 def load_thuocl(cat):
@@ -122,7 +125,8 @@ def main(argv=None):
         if not cats:
             raise SystemExit("--only 只支持：%s" % "、".join(CATEGORIES))
 
-    known = set() if args.keep_common else load_main_words()
+    known, chars = (set(), set()) if args.keep_common else load_main_words()
+    hanzi = re.compile(r"^[\u4e00-\u9fff]{2,12}$")
 
     print()
     total_out = 0
@@ -132,12 +136,16 @@ def main(argv=None):
         if not rows:
             print("！缺少 data/thuocl/THUOCL_%s.txt，跳过" % cat)
             continue
-        kept, dropped = [], 0
+        kept, dropped, bad = [], 0, 0
         seen = set()
         for word, freq in rows:
             if word in seen:
                 continue
             seen.add(word)
+            # 只保留纯汉字，且每个字都在主字表里（否则引擎没法自动注音）
+            if not hanzi.match(word) or any(c not in chars for c in word):
+                bad += 1
+                continue
             if word in known:
                 dropped += 1
                 continue
@@ -155,8 +163,8 @@ def main(argv=None):
                 fp.write("# 格式：词|权重\n\n")
                 for word, weight in kept:
                     fp.write("%s|%d\n" % (word, weight))
-        print("%-10s 原始 %6d → 去重后 %6d（剔除主词库已有 %d）→ %s"
-              % (cat, len(rows), len(kept), dropped, os.path.basename(out_path)))
+        print("%-10s 原始 %6d → 可用 %6d（主词库已有 %d、含生僻字/混排 %d）→ %s"
+              % (cat, len(rows), len(kept), dropped, bad, os.path.basename(out_path)))
         total_out += len(kept)
 
     print("\n合计写入 %d 条%s" % (total_out, "（dry-run 未写）" if args.dry_run else ""))
@@ -170,3 +178,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
+

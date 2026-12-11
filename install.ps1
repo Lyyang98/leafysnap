@@ -493,7 +493,7 @@ try {
         Write-Head '重新部署'
         Write-Step '首次部署要编译 40MB+ 词库，通常 1~3 分钟，请耐心等待……'
         $deployStart = Get-Date
-        $prism = Join-Path $target 'build\zh_en.prism.bin'
+        $prism = Join-Path $target 'build\leafysnap.prism.bin'
         $before = $null
         if (Test-Path -LiteralPath $prism) { $before = (Get-Item -LiteralPath $prism).LastWriteTimeUtc }
         try {

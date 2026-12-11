@@ -80,6 +80,9 @@ function Test-Excluded([string]$rel) {
         if ([string]::Equals((Split-Path -Leaf $rel), $n, 'OrdinalIgnoreCase')) { return $true }
     }
     if ($rel -like '*.log' -or $rel -like '*.userdb*' -or $rel -like '*.bin') { return $true }
+    # 旧的手工备份目录、第三方许可文件：不属于配置，不导出
+    if ($rel -like '_backup-*' -or $rel -like '*\_backup-*\*') { return $true }
+    if ((Split-Path -Leaf $rel) -like 'LICENSE-*') { return $true }
     return $false
 }
 
@@ -167,7 +170,9 @@ if ($DryRun) {
 } elseif ($updated.Count -gt 0 -and (-not $NoManifest)) {
     Write-Host ''
     Write-Step '刷新 upstream\manifest.json'
-    & (Join-Path $PSScriptRoot 'update-manifest.ps1') | ForEach-Object { Write-Host ("    " + $_) }
+    $ver = '1.0.0'
+    if ($manifest.PSObject.Properties.Name -contains 'leafysnap_version') { $ver = [string]$manifest.leafysnap_version }
+    & (Join-Path $PSScriptRoot 'update-manifest.ps1') -LeafysnapVersion $ver | ForEach-Object { Write-Host ("    " + $_) }
 } else {
     Write-Host ''
     Write-Ok '仓库已是本机最新状态'

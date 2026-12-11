@@ -8,30 +8,15 @@
 patch:
 
   # ==========================================================
-  # 1. 上屏联想（联想词库）
-  #    引擎组件：predictor + predict_translator（librime-predict，小狼毫已内建）
-  #    词库文件：predict-zhs.db（简体） / predict-merged.db（简繁合并）
-  #    开关名：prediction（方案选单里显示为「联想·关 / 联想·开」）
-  #    用法：打完一个词上屏后，候选区自动给出下一个常用词，
-  #          例如上屏「我们」→ 候选出现「一起 / 的 / 可以 …」，
-  #          空格或数字键直接上屏，按其它任意键联想即消失。
+  # 0. 联想词已彻底移除
+  #    predictor（上屏后预测下一个词）与 predict_translator 都不再挂载：
+  #    上屏后候选窗立即消失，紧接着输入数字不会被联想列表挡住。
+  #    predict-zhs.db / predict-merged.db 仍留在目录里，但没有方案引用它。
   # ==========================================================
-  "engine/processors/@before 0": predictor
-  "engine/translators/@before 0": predict_translator
-
-  "switches/+":
-    - name: prediction
-      states: [ 联想·关, 联想·开 ]
-      reset: 1                         # 默认开启
-
-  predictor:
-    db: predict-zhs.db                 # 想要简繁合并版就改成 predict-merged.db
-    max_candidates: 5                  # 每次最多给出 5 个联想词
-    max_iterations: 2                  # 连续联想 2 次后自动停下，免得候选窗一直挂着
 
 
   # ==========================================================
-  # 2. 简体中文 / 简繁转换
+  # 1. 简体中文 / 简繁转换
   #    traditionalization 开关默认关闭 = 输出简体；
   #    需要繁体时按 Ctrl+Shift+4 或从方案选单打开。
   # ==========================================================

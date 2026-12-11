@@ -68,7 +68,7 @@ def main(argv=None):
     parser.add_argument("--code", default="shi", help="测试用的编码")
     parser.add_argument("--target", default="", help="想被提前的候选，默认取第 4 个")
     parser.add_argument("--times", type=int, default=8, help="重复选择次数")
-    parser.add_argument("--schema", default="zh_en")
+    parser.add_argument("--schema", default="leafysnap")
     parser.add_argument("--keep", action="store_true", help="保留临时目录")
     args = parser.parse_args(argv)
 

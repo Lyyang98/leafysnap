@@ -36,7 +36,7 @@ if (-not (Test-Path -LiteralPath $RimeDir)) { throw "找不到配置树：$RimeD
 
 # ---------------------------------------------------------------- 上游文件表
 # 明确的文件级清单：只有这里列出来的才允许从网上下载。
-# 千万别把 *.custom.yaml / zh_en.schema.yaml / symbols_v.yaml / rime_ice.dict.yaml
+# 千万别把 *.custom.yaml / leafysnap.schema.yaml / symbols_v.yaml / rime_ice.dict.yaml
 # 之类定制过的文件写进来，否则精简模式会把你的改动冲掉。
 $UpstreamFiles = @(
     # ---- 根目录：方案与全局配置 ----

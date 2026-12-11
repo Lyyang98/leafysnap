@@ -1,0 +1,428 @@
+# 网络流行语（开源）
+# 来源：rime-qwen-freq web_slang.dict.yaml (CC-BY-SA-4.0 仓库, 数据来自中文维基)
+# 上游：felixonmars/fcitx5-pinyin-zhwiki 0.3.1 (20261018) + outloudvi/mw2fcitx
+# 格式：词|拼音|权重（拼音来自上游，不用自动注音）
+
+A站|ei zhan|162
+B友|bi you|61
+B站|bi zhan|2053
+C毛|sei mao|46
+N站|en zhan|174
+XX控|xi xi kong|227
+X丝|xi si|43
+X厨房|xi chu fang|201
+X粉|xi fen|53
+X饭圈|xi fan quan|98
+X黑粉|xi hei fen|37
+city不city|sei ai ti yi bu sei ai ti yi|3
+一首凉凉送给你|yi shou liang liang song gei ni|4
+三男一狗|san nan yi gou|14
+三省省会|san sheng sheng hui|99
+上海滩老大|shang hai tan lao da|4
+下崽|xia zai|84
+下饺子|xia jiao zi|458
+不懂球的胖子|bu dong qiu de pang zi|4
+不明觉厉|bu ming jue li|176
+不约而同|bu yue er tong|1134
+丑国|chou guo|53
+世界是个草台班子|shi jie shi ge cao tai ban zi|4
+东东|dong dong|3352
+东北币|dong bei bi|82
+东大|dong da|1373
+东方明珠防御塔|dong fang ming zhu fang yu ta|5
+严谨国|yan jin guo|113
+丧戆|sang gang|7
+中国式XX|zhong guo shi xi xi|4
+主理人|zhu li ren|224
+主要看气质|zhu yao kan qi zhi|4
+五对轮|wu dui lun|25
+亚文化|ya wen hua|605
+京爷|jing ye|58
+人参|ren shen|14430
+人肉搜索|ren rou sou suo|691
+人艰不拆|ren jian bu chai|63
+任性|ren xing|14137
+任教主|ren jiao zhu|145
+任粉|ren fen|60
+任豚|ren tun|21
+伤不起|shang bu qi|274
+伪娘|wei niang|81
+低智商的善良|di zhi shang de shan liang|4
+你国|ni guo|316
+你妹|ni mei|667
+你已急哭|ni yi ji ku|26
+你懂的|ni dong de|1187
+你生我梦|ni sheng wo meng|26
+俯卧撑|fu wo cheng|1340
+偶像|ou xiang|43291
+偷国|tou guo|67
+儒西|ru xi|30
+光之国|guang zhi guo|112
+兔子|tu zi|26509
+全科|quan ke|16661
+内卷|nei juan|568
+内卷化|nei juan hua|106
+内牛满面|nei niu man mian|35
+冯了个福|feng le ge fu|39
+凉了|liang le|3643
+凉凉|liang liang|517
+凤凰男|feng huang nan|96
+刷屏|shua ping|4530
+剁手党|duo shou dang|85
+劈腿|pi tui|210
+力工思维|li gong si wei|59
+加麻大|jia ma da|69
+北京|bei jing|300000
+匿鸟|ni niao|46
+十动然拒|shi dong ran ju|26
+南深圳|nan shen zhen|192
+卡兹|ka zi|143
+卡哇伊|ka wa yi|181
+卡婊|ka biao|10
+又双叒叕|you shuang ruo zhuo|39
+叉腰肌|cha yao ji|45
+口口|kou kou|430
+叫兽|jiao shou|244
+可爱|ke ai|83040
+台客|tai ke|225
+右手|you shou|48580
+吐槽|tu cao|26542
+吸兔|xi tu|71
+吸狗|xi gou|83
+吸猫|xi mao|88
+呜呜|wu wu|7910
+呵呵|he he|80946
+呼呼|hu hu|9927
+咔咔|ka ka|143
+哈哈|ha ha|192828
+哈基米|ha ji mi|135
+哟西|yo xi|55
+唐人|tang ren|7462
+啊痛悟蜡|a tong wu la|26
+喷鼻血|pen bi xue|70
+嘉欣|jia xin|118
+嘉豪|jia hao|115
+嘎嘎|ga ga|491
+嘻嘻|xi xi|21900
+嘿嘿|hei hei|31590
+噬元兽|shi yuan shou|64
+四老外|si lao wai|85
+回笼漂|hui long piao|46
+围脖|wei bo|93
+围观|wei guan|19099
+国王董|guo wang dong|85
+图种熊菊|tu zhong xiong ju|16
+圆头耄耋|yuan tou mao die|31
+土著|tu zhu|2156
+坑爹网|keng die wang|77
+坛子|tan zi|1168
+坟贴|fen tie|28
+坡县|po xian|75
+城管|cheng guan|24789
+大公公掉粪坑啦|da gong gong diao fen keng la|5
+大刀|da dao|3956
+大奉先|da feng xian|170
+大法|da fa|6155
+大神|da shen|19843
+大菠萝|da bo luo|237
+大虾|da xia|1056
+大飞老师|da fei lao shi|74
+太空易|tai kong yi|82
+太阳国|tai yang guo|173
+奇葩|qi pa|7978
+奔四|ben si|170
+女神|nv shen|58442
+如花|ru hua|5626
+妓者|ji zhe|64
+姑狗|gu gou|25
+孔雀女|kong que nv|114
+安卓XX|an zhuo xi xi|119
+宝宝|bao bao|139188
+实锤|shi chui|244
+密西|mi xi|842
+小P孩|xiao pi hai|51
+小伙伴|xiao huo ban|64874
+小强|xiao qiang|1235
+小日子|xiao ri zi|763
+小目标|xiao mu biao|680
+小绿人|xiao lv ren|51
+小霸王服务器|xiao ba wang fu wu qi|4
+小魔仙|xiao mo xian|66
+小黑屋|xiao hei wu|301
+屌丝|diao si|131
+山姆规则|shan mu gui ze|72
+山寨|shan zhai|6881
+山寨文化|shan zhai wen hua|221
+岛国|dao guo|2016
+左手|zuo shou|28953
+巨硬|ju ying|53
+帝都|di du|2678
+常务副球王|chang wu fu qiu wang|4
+干色摸|gan se mo|40
+床单军团|chuang dan jun tuan|47
+废柴|fei chai|151
+度娘|du niang|229
+建模|jian mo|27756
+弓虽|gong sui|15
+弗雷尔卓德|fu lei er zhuo de|4
+待我长发及腰|dai wo chang fa ji yao|4
+很s|hen si|56
+徽京|hui jing|92
+性压抑论|xing ya yi lun|54
+总裁|zong cai|66172
+恐龙|kong long|19850
+恩情国|en qing guo|129
+感冒|gan mao|80996
+愤青|fen qing|337
+我伙呆|wo huo dai|90
+我伙惊|wo huo jing|74
+我劝你善良|wo quan ni shan liang|4
+战爹|zhan die|23
+打PP|da pi pi|203
+打脸|da lian|317
+打酱油|da jiang you|1104
+打铁|da tie|793
+扛八袋|kang ba dai|33
+拉影|la ying|158
+拉玛西亚影视学院|la ma xi ya ying shi xue yuan|5
+拍砖|pai zhuan|92
+拖鞋军|tuo xie jun|56
+捉急|zhuo ji|88
+掐架|qia jia|88
+接地气|jie di qi|9889
+搞抽象|gao chou xiang|133
+搭子|da zi|845
+斑竹|ban zhu|129
+旋转猫|xuan zhuan mao|103
+无言独上枝头|wu yan du shang zhi tou|5
+旺财|wang cai|170
+易主席|yi zhu xi|181
+易帝|yi di|108
+暖男|nuan nan|354
+最好先定一个能达到的小目标|zui hao xian ding yi ge neng da dao de xiao mu biao|4
+最强法务部|zui qiang fa wu bu|4
+木仓|mu cang|127
+木油|mu you|161
+术术人|shu shu ren|136
+机车|ji che|9657
+李家坡|li jia po|114
+杯具|bei ju|519
+板斧|ban fu|84
+林皇|lin huang|52
+某某党|mou mou dang|156
+某某哥|mou mou ge|157
+某某帝|mou mou di|123
+梨花体|li hua ti|42
+梨花体诗|li hua ti shi|34
+棒子|bang zi|309
+椅子男|yi zi nan|117
+楼脆脆|lou cui cui|47
+欧吉桑|ou ji sang|65
+欧巴桑|ou ba sang|73
+欺实马|qi shi ma|38
+正能量|zheng neng liang|37579
+正龙拍虎|zheng long pai hu|34
+武僧|wu seng|97
+歪楼|wai lou|172
+死人|si ren|7611
+比如我先挣它一个亿|bi ru wo xian zheng ta yi ge yi|4
+毛子|mao zi|256
+毛抬厂|mao tai chang|43
+毛纳尔彪|mao na er biao|39
+水手|shui shou|822
+水水|shui shui|560
+水爷|shui ye|100
+沪币|hu bi|32
+沪签|hu qian|18
+油墨|you mo|9310
+油纸包|you zhi bao|59
+油腻|you ni|18082
+洗具|xi ju|105
+洗澡狗|xi zao gou|173
+流行语|liu xing yu|2699
+涯叔|ya shu|43
+渣浪|zha lang|28
+温酒吧|wen jiu ba|168
+湖南省会|hu nan sheng hui|264
+湖南第二省会|hu nan di er sheng hui|4
+湖南精神省会|hu nan jing shen sheng hui|4
+湖绿|hu lv|74
+滴滴|di di|16146
+漂亮国|piao liang guo|303
+潜水|qian shui|22422
+灌水|guan shui|4300
+火乍药|huo zha yao|40
+火星人|huo xing ren|623
+火星文|huo xing wen|111
+火钳刘明|huo qian liu ming|46
+灯塔国|deng ta guo|106
+灯泡|deng pao|14656
+点菜|dian cai|354
+然并卵|ran bing luan|68
+煤球|mei qiu|500
+煤球王|mei qiu wang|68
+爱你老己|ai ni lao ji|34
+爱好者|ai hao zhe|57099
+爱老虎油|ai lao hu you|50
+爷青结|ye qing jie|80
+片片|pian pian|4128
+牛B|niu bi|124
+牢大|lao da|67
+牲口|sheng kou|387
+狗带|gou dai|97
+狼族|lang zu|250
+猪猪|zhu zhu|470
+球全|qiu quan|105
+球玉|qiu yu|48
+申请加入义和团|shen qing jia ru yi he tuan|4
+电棍|dian gun|54
+男友|nan you|39577
+男朋友|nan peng you|33261
+画美不看|hua mei bu kan|31
+番羽土啬|fan yu tu se|34
+番茄台|fan qie tai|104
+痛苦面具|tong ku mian ju|140
+瘟都死|wen dou si|36
+百合|bai he|26259
+百错仍硕|bai cuo reng shuo|37
+皇家武术队|huang jia wu shu dui|4
+盖楼|gai lou|231
+知音体|zhi yin ti|70
+石化|shi hua|16076
+石头剪子布理论|shi tou jian zi bu li lun|4
+码头队|ma tou dui|121
+砍大山|kan da shan|66
+砖家|zhuan jia|121
+砲姐|pao jie|19
+社会我X哥|she hui wo xi ge|4
+神兽|shen shou|6582
+神马|shen ma|1517
+神马都是浮云|shen ma dou shi fu yun|4
+科目四|ke mu si|869
+稀饭|xi fan|100
+穿越|chuan yue|60850
+童鞋|tong xie|6713
+等国|deng guo|3307
+筒子|tong zi|552
+简单方便女|jian dan fang bian nv|4
+粉丝|fen si|78618
+精神小伙|jing shen xiao huo|361
+精罗|jing luo|81
+索狗|suo gou|51
+索粉|suo fen|43
+累觉不爱|lei jue bu ai|35
+纠结|jiu jie|26524
+经济|jing ji|300000
+经济适用男|jing ji shi yong nan|4
+给他爱|gei ta ai|318
+绿厂|lv chang|64
+网红|wang hong|30625
+网络文化|wang luo wen hua|1557
+网络用语|wang luo yong yu|1086
+网路用语|wang lu yong yu|67
+罗总裁|luo zong cai|161
+罪大恶极|zui da e ji|249
+美丽国|mei li guo|203
+美帝良心想|mei di liang xin xiang|4
+美积电|mei ji dian|214
+群殴|qun ou|92
+老滚|lao gun|108
+考瑞亚|kao rui ya|66
+肉鸡|rou ji|299
+肥仔|fei zai|202
+肥宅快乐X|fei zhai kuai le xi|6
+肾机|shen ji|68
+肿么|zhong me|123
+脑洞大开|nao dong da kai|1091
+船长|chuan zhang|6774
+色友|se you|109
+艺术类型|yi shu lei xing|478
+节操社|jie cao she|57
+芭比Q了|ba bi qiu le|47
+花西币|hua xi bi|45
+苏州享耀国际机场|su zhou xiang yao guo ji ji chang|4
+苏州梅友机场|su zhou mei you ji chang|4
+苹果XX|ping guo xi xi|93
+苹果安卓相对论|ping guo an zhuo xiang dui lun|4
+范大将军|fan da jiang jun|172
+范跑跑|fan pao pao|77
+茶具|cha ju|6320
+茶包|cha bao|245
+草根|cao gen|5991
+荔枝台|li zhi tai|87
+萝莉|luo li|4137
+董卓|dong zhuo|4240
+蓝厂|lan chang|78
+蓝瘦香菇|lan shou xiang gu|245
+蔡国庆|cai guo qing|124
+虐菜|nve cai|93
+蛋G|dan ji|36
+蛋定|dan ding|64
+蛋疼|dan teng|67
+蛋白质|dan bai zhi|99599
+蛋白质女孩|dan bai zhi nv hai|3
+蜜糖体|mi tang ti|68
+裸奔|luo ben|123
+诈骗之岛|zha pian zhi dao|31
+诈骗岛|zha pian dao|106
+误闯天家|wu chuang tian jia|33
+贝林黛玉|bei lin dai yu|42
+贫穷限制了我的想象力|pin qiong xian zhi le wo de xiang xiang li|4
+贵族打野|gui zu da ye|63
+赢麻了|ying ma le|64
+走你|zou ni|109
+跑牛|pao niu|110
+路过|lu guo|22386
+跳水罗|tiao shui luo|61
+踩一脚|cai yi jiao|173
+躲猫猫|duo mao mao|571
+躺平|tang ping|650
+车万|che wan|115
+软粉|ruan fen|91
+软蛆|ruan qu|18
+轻舞肥羊|qing wu fei yang|31
+还有这种操作|hai you zhe zhong cao zuo|4
+远哭|yuan ku|49
+那一天的XX起来|na yi tian de xi xi qi lai|4
+邪修|xie xiu|101
+邪教|xie jiao|5092
+郜林斯曼|gao lin si man|22
+郜飞机|gao fei ji|38
+酱紫|jiang zi|57
+酷鸡|ku ji|84
+里奥哟西|li ao yo xi|34
+鉴定|jian ding|98242
+钓鱼|diao yu|39464
+锅巴|guo ba|797
+阴间论坛|yin jian lun tan|46
+阿伟罗|a wei luo|62
+阿水|a shui|165
+霉国|mei guo|37
+霉男|mei nan|46
+霓虹国|ni hong guo|106
+霹雳|pi li|5090
+青蛙|qing wa|19647
+非主流|fei zhu liu|857
+非死不可|fei si bu ke|66
+颜值|yan zhi|34654
+飞友|fei you|147
+飞鱼族|fei yu zu|61
+食具|shi ju|200
+餐具|can ju|19425
+饭饭|fan fan|227
+馨香|xin xiang|462
+马叉虫|ma cha chong|60
+马头|ma tou|592
+骚年|sao nian|170
+骡子|luo zi|545
+高丽棒子|gao li bang zi|53
+高富帅|gao fu shuai|313
+高速运转的机械进入中国|gao su yun zhuan de ji xie jin ru zhong guo|4
+高雅人士|gao ya ren shi|250
+魔都|mo dou|519
+鱼塘局|yu tang ju|56
+鸭梨|ya li|494
+鹦鹉军团|ying wu jun tuan|55
+黑人问号|hei ren wen hao|112
+鼠鼠|shu shu|253
+龟毛|gui mao|76

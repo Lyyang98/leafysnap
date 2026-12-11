@@ -1,6 +1,6 @@
 # leafysnap
 
-> 我自己的 Windows 小狼毫（Rime / Weasel）输入法配置：**雾凇拼音 + 中英混输 + 上屏联想 + 领域词库**。
+> 我自己的 Windows 小狼毫（Rime / Weasel）输入法配置：**雾凇拼音 + 中英混输 + 领域词库**。
 > 整个配置连同词库、工具一起放进 Git，换一台电脑一条命令还原。
 
 ```powershell
@@ -17,18 +17,17 @@ cd leafysnap
 
 | 能力 | 效果 | 怎么用 / 开关 |
 |---|---|---|
-| **中英混输**（方案 `zh_en`，默认） | 打拼音不被打扰，打英文能补全、能纠错，还能中英混排 | `Ctrl+Shift+E` 开关 |
-| **上屏联想** | 打完一个字上屏，候选窗自动接下一个常用词 | `Ctrl+Shift+P` 开关 |
+| **中英混输**（方案 `leafysnap`，默认） | 打拼音不被打扰，打英文能补全、能纠错，还能中英混排 | `Ctrl+Shift+E` 开关 |
 | **Emoji** | 中文词候选里直接带 emoji；`v` 开头按分类查符号 | `F4` 方案选单里切换 |
 | **拼音模糊音** | `zongguo`→中国、`sanghai`→上海、`lihao`→你好、`fangbian`→方便 | 默认开，可改档位 |
 | **英文补全 / 误打纠正** | `py`→python、`gith`→GitHub、`hlelo`→hello、`teh`→the | 随中英混输一起开关 |
-| **领域词库 13 组** | AI / 医学 / 金融 / 机械 / 软件工程 / 电信 / 网络用语 / 英雄联盟（中·英·装备）/ 计算机 / 弧光猎人（中·英） | 挂载在 `rime_ice.dict.yaml` |
+| **领域词库 9 组** | AI / 财经 / 法律 / 医学 / 信息技术 / 机械 / 软件工程 / 电信 / 网络流行语 | 挂载在 `rime_ice.dict.yaml` |
 | **词库工具** | 导入词表、查词、配置自检、模拟真实打字测试 | `rime/tools/` |
 
 方案一览（`F4` 或 `` Ctrl+` `` 呼出选单）：
 
-- `zh_en` — 中英混输（**默认**）：全拼 + 模糊音 + 英文能力
-- `rime_ice` — 雾凇拼音原方案（纯中文）
+- `LeafySnap`（`leafysnap`）— 中英混输（**默认**）：全拼 + 模糊音 + 英文能力
+- `rime_ice` — 雾凇拼音原方案（纯中文，当前不在选单里；想要就在 `default.custom.yaml` 的 `schema_list` 加回 `- {schema: rime_ice}`）
 - 双拼 7 种、`t9` 九宫格、`radical_pinyin` 部件拆字已经在仓库里，取消 `default.custom.yaml` 里对应注释即可启用
 
 ---
@@ -86,7 +85,7 @@ git pull
 
 1. 如果输入法列表里还没有「小狼毫」：`Win+I` → 时间和语言 → 语言和区域 → 中文(简体) → 添加键盘 → 小狼毫
 2. `Win + 空格` 切过去，试打：`zongguo`（中国）、`hlelo`（hello）、`neicunxielou`（内存泄漏）
-3. `F4` 看看方案选单，联想 / emoji / 简繁都在里面
+3. `F4` 看看方案选单，emoji / 简繁都在里面
 ## 打包产物
 
 ```powershell
@@ -109,15 +108,14 @@ leafysnap/
 ├─ install.cmd              ← 双击运行 install.ps1
 ├─ rime/                    ← 与 %APPDATA%\Rime 同构的配置树，整体复制过去
 │  ├─ default.custom.yaml     方案列表、候选数、F4 快捷键
-│  ├─ rime_ice.custom.yaml    联想 / 简繁 / emoji 补丁层
-│  ├─ zh_en.schema.yaml       中英混输方案（生成物）
-│  ├─ zh_en.custom.yaml       中英混输补丁层（长期微调写这里）
+│  ├─ rime_ice.custom.yaml    简繁 / emoji 补丁层
+│  ├─ leafysnap.schema.yaml       中英混输方案（生成物）
+│  ├─ leafysnap.custom.yaml       中英混输补丁层（长期微调写这里）
 │  ├─ weasel.custom.yaml      外观：配色、竖排、行内预编辑
 │  ├─ rime_ice.dict.yaml      主词库索引，底部挂 domain_dicts/*
 │  ├─ symbols_v.yaml         `v` 开头符号表（已注入 emoji 分组）
 │  ├─ custom_phrase.txt       自定义短语
 │  ├─ enword.schema.yaml      中英混排切分用的英文词库 schema
-│  ├─ predict-zhs.db          联想词库（52,780 条）
 │  ├─ cn_dicts/ en_dicts/     中文 / 英文词库
 │  ├─ domain_dicts/           13 个领域词库 + 纯文本源 + registry.json
 │  ├─ lua/                    引擎脚本；en_assist.lua 等三个是本仓库新增的
@@ -175,10 +173,10 @@ git commit -am "chore: 升级 rime-ice"
 | 文档 | 内容 |
 |---|---|
 | [docs/安装与部署.md](docs/安装与部署.md) | 全新机器从零装好；手动部署；恢复与卸载 |
-| [docs/使用手册.md](docs/使用手册.md) | 按键表、联想、emoji、领域词库、中英混输怎么用 |
+| [docs/使用手册.md](docs/使用手册.md) | 按键表、emoji、领域词库、中英混输怎么用 |
 | [docs/维护与更新.md](docs/维护与更新.md) | 改配置、加词库、升级上游、打包发布 |
 | [docs/打包与发版.md](docs/打包与发版.md) | **重新打包的完整流程**：两条命令、构建链路、四个坑、发版清单 |
-| [docs/故障排查.md](docs/故障排查.md) | 部署失败、联想不出、emoji 方块、词打不出来… |
+| [docs/故障排查.md](docs/故障排查.md) | 部署失败、emoji 方块、词打不出来… |
 | [rime/docs/中英混输方案.md](rime/docs/中英混输方案.md) | 设计说明：中英边界怎么判定、为什么是 filter |
 | [rime/docs/领域词库来源.md](rime/docs/领域词库来源.md) | 每个领域词库的词从哪来 |
 
@@ -187,7 +185,7 @@ git commit -am "chore: 升级 rime-ice"
 ## 设计上的几个约定
 
 - **只打补丁，不改上游本体**：所有定制写在 `*.custom.yaml`；`rime_ice.schema.yaml` 等原方案文件保持上游语义，升级时可以直接覆盖。
-- **方案之间拼写索引隔离**：`zh_en` 用 `prism: zh_en`，避免模糊音串到纯中文方案。
+- **方案之间拼写索引隔离**：`leafysnap` 用 `prism: leafysnap`，避免模糊音串到纯中文方案。
 - **有意修改的两个上游文件**：`rime_ice.dict.yaml`（挂载领域词库）、`symbols_v.yaml`（注入 emoji 分组）。它们在 [upstream/manifest.json](upstream/manifest.json) 里标记为 `source=local`，任何自动更新都不会覆盖。
 - **个人数据不入库**：`*.userdb/`、`sync/`、`user.yaml`、`installation.yaml`、`build/` 都不进仓库，换机器重新学词频。
 
@@ -197,4 +195,4 @@ git commit -am "chore: 升级 rime-ice"
 
 ## 致谢
 
-[iDvel/rime-ice](https://github.com/iDvel/rime-ice)（雾凇拼音）· [rime/weasel](https://github.com/rime/weasel)（小狼毫）· [kenspc/rime-predict-zh](https://github.com/kenspc/rime-predict-zh)（联想词库）· [rime/librime-predict](https://github.com/rime/librime-predict)
+[iDvel/rime-ice](https://github.com/iDvel/rime-ice)（雾凇拼音）· [rime/weasel](https://github.com/rime/weasel)（小狼毫）

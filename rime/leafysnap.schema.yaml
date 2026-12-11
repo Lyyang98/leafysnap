@@ -2,20 +2,20 @@
 # encoding: utf-8
 #
 # 本文件由 tools/make_mixed_schema.py 生成（基底：雾凇拼音 rime_ice.schema.yaml）
-# 直接改这里会被下次生成覆盖：要改就改脚本，或改 zh_en.custom.yaml 打补丁。
+# 直接改这里会被下次生成覆盖：要改就改脚本，或改 leafysnap.custom.yaml 打补丁。
 # 模糊音档位：common
 #
 
 # 方案说明
 schema:
-  schema_id: zh_en
-  name: 中英混输
+  schema_id: leafysnap
+  name: LeafySnap
   version: "2026-12-11"
   author:
     - Dvel
     - 定制（雾凇拼音派生）
   description: |
-    中英混输 · 全拼
+    LeafySnap · 中英混输 · 全拼
     中文：拼音模糊音（平翘舌 / 前后鼻音 / n-l / f-h）
     英文：单词补全 + 键盘相邻键误打纠正
     基底：雾凇拼音 https://github.com/iDvel/rime-ice
@@ -44,9 +44,6 @@ switches:
   - name: search_single_char  # search.lua 的功能开关，辅码查词时是否单字优先
     states: [正常, 单字]
     abbrev: [词, 单]
-  - name: prediction
-    states: [ 联想·关, 联想·开 ]
-    reset: 1
   - name: en_assist
     states: [ 英·关, 英·开 ]
     reset: 1
@@ -55,7 +52,6 @@ switches:
 # 输入引擎
 engine:
   processors:
-    - predictor                    # 联想词
     - lua_processor@*select_character  # 以词定字
     - ascii_composer
     - recognizer
@@ -73,7 +69,6 @@ engine:
     - punct_segmentor
     - fallback_segmentor
   translators:
-    - predict_translator          # 联想词
     - punct_translator
     - script_translator
     - script_translator@enword      # 英文单词（中英混排切分）
@@ -183,7 +178,7 @@ pin_cand_filter:
 # 主翻译器，拼音
 translator:
   dictionary: rime_ice         # 挂载词库 rime_ice.dict.yaml
-  prism: zh_en            # 独立拼写索引，避免与 rime_ice 方案互相覆盖
+  prism: leafysnap            # 独立拼写索引，避免与 rime_ice 方案互相覆盖
   enable_word_completion: true # 大于 4 音节的词条自动补全，librime > 1.11.2
   # max_sentences: 1           # 造句数量，偏好长句输入可设置大于 1，librime ≥ 1.17.0
   spelling_hints: 8            # corrector.lua ：为了让错音错字提示的 Lua 同时适配全拼双拼，将拼音显示在 comment 中
@@ -304,7 +299,6 @@ key_binder:
   search: "`"             # 辅码引导符，要添加到 speller/alphabet
   bindings:
     - { when: always, toggle: en_assist, accept: Control+Shift+e }   # 英·开/关
-    - { when: always, toggle: prediction, accept: Control+Shift+p }  # 联想·开/关
   # bindings:             # 也可以再增加方案专有的快捷键
 
 
@@ -490,12 +484,6 @@ speller:
 ########################################################################
 # 中英混输 · 定制配置
 ########################################################################
-
-# 联想词（上屏单字后预测下一个字词）；词库文件：predict-zhs.db
-predictor:
-  db: predict-zhs.db
-  max_candidates: 5
-  max_iterations: 2
 
 # 英文识别器（lua/en_assist.lua）
 en_assist:

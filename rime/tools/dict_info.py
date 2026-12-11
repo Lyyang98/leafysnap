@@ -398,7 +398,7 @@ def cmd_user(args):
      删之前建议先备份一份。
 
   3) 关掉自动学习（不影响已有数据）
-     在 zh_en.custom.yaml / rime_ice.custom.yaml 里写：
+     在 leafysnap.custom.yaml / rime_ice.custom.yaml 里写：
        patch:
          "translator/enable_user_dict": false
      然后重新部署。

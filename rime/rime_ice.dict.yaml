@@ -12,17 +12,13 @@ import_tables:
   - cn_dicts/tencent  # 腾讯词向量（大词库，部署时间较长）
   - cn_dicts/others   # 一些杂项
   # ==== DOMAIN DICTS BEGIN (由 tools/import_dict.py 维护，可手工注释某行来禁用)
-  - domain_dicts/ai                    # 人工智能 · 98 词
-  - domain_dicts/arc_raiders           # 弧光猎人·中文 · 109 词
-  - domain_dicts/arc_raiders_en        # 弧光猎人·英文 · 50 词
-  - domain_dicts/finance               # 金融/财经 · 122 词
-  - domain_dicts/it                    # 计算机/网络/编程 · 179 词
-  - domain_dicts/lol                   # 英雄联盟 · 407 词
-  - domain_dicts/lol_en                # 英雄联盟·英文 · 199 词
-  - domain_dicts/lol_items             # 英雄联盟·装备 · 515 词
+  - domain_dicts/ai                    # 人工智能 · 开源术语表+补充 · 529 词
+  - domain_dicts/finance               # 财经 · THUOCL+补充 · 297 词
+  - domain_dicts/it                    # 信息技术 · THUOCL+补充 · 268 词
+  - domain_dicts/law                   # 法律 · THUOCL · 396 词
   - domain_dicts/mech                  # 机械设计 · 147 词
-  - domain_dicts/medical               # 医学/临床 · 125 词
-  - domain_dicts/net_slang             # 网络用语 · 102 词
+  - domain_dicts/medical               # 医学 · THUOCL+补充 · 392 词
+  - domain_dicts/net_slang             # 网络流行语 · 维基/fcitx5 · 423 词
   - domain_dicts/se                    # 软件工程 · 103 词
   - domain_dicts/telecom               # 通信 · 97 词
   # ==== DOMAIN DICTS END ====

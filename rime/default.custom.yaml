@@ -1,41 +1,13 @@
-# ============================================================
-#  简体中文拼音输入法 · 全局定制入口
-#  基础框架：雾凇拼音 rime-ice  https://github.com/iDvel/rime-ice
-#  改动本文件后：托盘菜单 →【重新部署】，或执行 WeaselDeployer.exe /deploy
-# ============================================================
-
-
+customization:
+  distribution_code_name: Weasel
+  distribution_version: 0.17.4
+  generator: "Rime::SwitcherSettings"
+  modified_time: "Fri Dec 11 15:33:57 2026"
+  rime_version: 1.13.1
 patch:
-
-  # ----------------------------------------------------------
-  # 方案列表（输入法菜单里能选到哪些方案；第一项是默认方案）
-  # ----------------------------------------------------------
-  schema_list:
-    - schema: zh_en                    # 中英混输（全拼 + 模糊音 + 英文补全/误打纠正/混排切分）★默认
-    - schema: rime_ice                 # 雾凇拼音（纯中文，原方案）
-
-    # 需要双拼 / 九宫格时，取消下面任意一行的注释再重新部署即可：
-    # - schema: double_pinyin_flypy    # 小鹤双拼
-    # - schema: double_pinyin          # 自然码双拼
-    # - schema: double_pinyin_sogou    # 搜狗双拼
-    # - schema: double_pinyin_mspy     # 微软双拼
-    # - schema: double_pinyin_ziguang  # 紫光双拼
-    # - schema: double_pinyin_abc      # 智能 ABC 双拼
-    # - schema: double_pinyin_jiajia   # 拼音加加双拼
-    # - schema: t9                     # 九宫格（手机端用）
-
-
-  # ----------------------------------------------------------
-  # 候选窗口
-  # ----------------------------------------------------------
   menu:
-    page_size: 7                       # 每页候选数（联想词 + emoji 需要更多展示位）
-
-
-  # ----------------------------------------------------------
-  # 方案选单（F4 或 Ctrl+` 呼出）
-  # ----------------------------------------------------------
+    page_size: 7
+  schema_list:
+    - {schema: leafysnap}
   switcher:
-    hotkeys:
-      - F4
-      - Control+grave
+    hotkeys: [F4, "Control+grave"]
