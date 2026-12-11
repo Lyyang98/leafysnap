@@ -1,0 +1,62 @@
+# ============================================================
+#  雾凇拼音（rime_ice）定制层
+#  原则：本文件只做「补丁」，不修改 rime_ice.schema.yaml 本体，
+#        这样日后升级 rime-ice 只需覆盖原方案文件，定制依然生效。
+# ============================================================
+
+
+patch:
+
+  # ==========================================================
+  # 1. 上屏联想（联想词库）
+  #    引擎组件：predictor + predict_translator（librime-predict，小狼毫已内建）
+  #    词库文件：predict-zhs.db（简体） / predict-merged.db（简繁合并）
+  #    开关名：prediction（方案选单里显示为「联想·关 / 联想·开」）
+  #    用法：打完一个词上屏后，候选区自动给出下一个常用词，
+  #          例如上屏「我们」→ 候选出现「一起 / 的 / 可以 …」，
+  #          空格或数字键直接上屏，按其它任意键联想即消失。
+  # ==========================================================
+  "engine/processors/@before 0": predictor
+  "engine/translators/@before 0": predict_translator
+
+  "switches/+":
+    - name: prediction
+      states: [ 联想·关, 联想·开 ]
+      reset: 1                         # 默认开启
+
+  predictor:
+    db: predict-zhs.db                 # 想要简繁合并版就改成 predict-merged.db
+    max_candidates: 5                  # 每次最多给出 5 个联想词
+    max_iterations: 2                  # 连续联想 2 次后自动停下，免得候选窗一直挂着
+
+
+  # ==========================================================
+  # 2. 简体中文 / 简繁转换
+  #    traditionalization 开关默认关闭 = 输出简体；
+  #    需要繁体时按 Ctrl+Shift+4 或从方案选单打开。
+  # ==========================================================
+  traditionalization:
+    option_name: traditionalization
+    opencc_config: s2t.json
+    tips: none
+    tags: [ abc, number, gregorian_to_lunar ]
+
+
+  # ==========================================================
+  # 3. Emoji 候选（雾凇自带）
+  #    - 打中文词时，候选里会自动带出对应 emoji，例如 weixiao → 微笑 😊
+  #    - 大写 V 开头可分类浏览符号/emoji，例如 vbq（表情）、vemj（常用 emoji）
+  #    开关名：emoji（方案选单里显示为 💀 / 😄）
+  # ==========================================================
+  emoji:
+    option_name: emoji
+    opencc_config: emoji.json
+    inherit_comment: false
+
+
+  # ==========================================================
+  # 4. 领域词库
+  #    领域词库挂在 rime_ice.dict.yaml 的 import_tables 里，
+  #    对应文件位于 domain_dicts/*.dict.yaml，
+  #    由 tools/import_dict.py 自动维护（也可手工增删）。
+  # ==========================================================

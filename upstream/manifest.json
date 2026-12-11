@@ -1,0 +1,792 @@
+{
+  "schema_version": 1,
+  "leafysnap_version": "1.0.0",
+  "generated_at": "2026-12-11T12:37:49+08:00",
+  "note": "source=local 的文件随仓库分发；source=rime_ice 的文件属于上游雾凇拼音，精简模式下由 scripts/fetch-upstream.ps1 自动补齐。",
+  "sources": {
+    "rime_ice": {
+      "title": "雾凇拼音 rime-ice",
+      "repository": "iDvel/rime-ice",
+      "ref": "main",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/iDvel/rime-ice",
+      "raw_bases": [
+        "https://raw.githubusercontent.com/iDvel/rime-ice/main",
+        "https://cdn.jsdelivr.net/gh/iDvel/rime-ice@main",
+        "https://raw.gitmirror.com/iDvel/rime-ice/main",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/iDvel/rime-ice/main"
+      ]
+    }
+  },
+  "weasel": {
+    "title": "小狼毫 Weasel",
+    "repository": "rime/weasel",
+    "version": "0.17.4",
+    "winget_id": "Rime.Weasel",
+    "installer_urls": [
+      "https://github.com/rime/weasel/releases/download/0.17.4/weasel-0.17.4.0-installer.exe",
+      "https://gh-proxy.com/https://github.com/rime/weasel/releases/download/0.17.4/weasel-0.17.4.0-installer.exe",
+      "https://ghfast.top/https://github.com/rime/weasel/releases/download/0.17.4/weasel-0.17.4.0-installer.exe"
+    ],
+    "installer_sha256": "cf509534a8f5f8af9c98ed7cbb8f135439f145a8cbe7e50ede42bb5b5ab45c29",
+    "homepage": "https://rime.im"
+  },
+  "counts": {
+    "total": 125,
+    "local": 69,
+    "upstream": 56,
+    "total_size": 53821115
+  },
+  "files": [
+    {
+      "path": "cn_dicts/8105.dict.yaml",
+      "source": "rime_ice",
+      "size": 115728,
+      "sha256": "1f9a42b91dea6982baee2551981780271aeffd78876662b9c9f324e56b37b120"
+    },
+    {
+      "path": "cn_dicts/base.dict.yaml",
+      "source": "rime_ice",
+      "size": 16609121,
+      "sha256": "6b5dc3b0663526166bb11a558876b857bc5e29a3e461dd6c31907715e9428edc"
+    },
+    {
+      "path": "cn_dicts/ext.dict.yaml",
+      "source": "rime_ice",
+      "size": 11923708,
+      "sha256": "08ae8f6c5a2c1a5a4413559aad22accc4abfe40a5079b94e79319e04a36dd094"
+    },
+    {
+      "path": "cn_dicts/others.dict.yaml",
+      "source": "rime_ice",
+      "size": 17454,
+      "sha256": "c7475d773e619f61b88d47fa8ec789aba02aa0d1c98edaed309e53487b048b32"
+    },
+    {
+      "path": "cn_dicts/tencent.dict.yaml",
+      "source": "rime_ice",
+      "size": 17339328,
+      "sha256": "af31db5df83239e50ee6da015ab5801953be544117fcf7419988ca315f55102b"
+    },
+    {
+      "path": "custom_phrase.txt",
+      "source": "local",
+      "size": 1708,
+      "sha256": "dd344d785f7244c79fee1a1601cd7f928fb3cce8dad66d3e1dfa4962ba59b0d7"
+    },
+    {
+      "path": "data/en_freq.txt",
+      "source": "local",
+      "size": 75879,
+      "sha256": "981c776dc7e8996accb256e5fea9d241331b9602efe0c977285734890e1ae729"
+    },
+    {
+      "path": "data/lol/champion_en.json",
+      "source": "local",
+      "size": 159011,
+      "sha256": "c47e02b044da40345fe32c66333c1784fc0c6a7ac95e114a70ef732f3ee9f540"
+    },
+    {
+      "path": "data/lol/champion_zh.json",
+      "source": "local",
+      "size": 195548,
+      "sha256": "c054ced85b0a1aa7e099622fbe04f8f92220ed49dfe8b6520a5af26c70222355"
+    },
+    {
+      "path": "data/lol/item_zh.json",
+      "source": "local",
+      "size": 687254,
+      "sha256": "0025a20c3cb083cbc1d5186f8420b616e724d6960e0af4a3a7f87c40282b6ff8"
+    },
+    {
+      "path": "default.custom.yaml",
+      "source": "local",
+      "size": 1841,
+      "sha256": "36501a432996d61a2d0d02ba52140e63b76750c736591f3b19d3fc748915e628"
+    },
+    {
+      "path": "default.yaml",
+      "source": "rime_ice",
+      "size": 14842,
+      "sha256": "0dacfbaca4774c07a0adb2ca2380dc290ada5dfb97e027d54063790ebaca37cd"
+    },
+    {
+      "path": "docs/中英混输方案.md",
+      "source": "local",
+      "size": 9878,
+      "sha256": "4cb9b623b5d93d94a47194bc4dbfb433d8644bd1e33f5594e31995fe87469a07"
+    },
+    {
+      "path": "docs/领域词库来源.md",
+      "source": "local",
+      "size": 6999,
+      "sha256": "d042cb71d98ee1978a67d5be3fc7ef61e1bdeeda3d9b956aa7e183462a58f94b"
+    },
+    {
+      "path": "domain_dicts/ai.dict.yaml",
+      "source": "local",
+      "size": 1870,
+      "sha256": "ddfacb8f1bb27f22afbf4f085f146bafcb76b52c0d1bc9af3e83cc1b472b21f0"
+    },
+    {
+      "path": "domain_dicts/arc_raiders_en.dict.yaml",
+      "source": "local",
+      "size": 1306,
+      "sha256": "546f34a883617ab644373730d6546a141b286d245bf7fae67935832fc7a03bc6"
+    },
+    {
+      "path": "domain_dicts/arc_raiders.dict.yaml",
+      "source": "local",
+      "size": 1807,
+      "sha256": "a40ff33252bfb92dd62d041999b35922e77dcef2393171e65819e8ef20f6ffe7"
+    },
+    {
+      "path": "domain_dicts/finance.dict.yaml",
+      "source": "local",
+      "size": 2182,
+      "sha256": "3a982bbc07aa0593ae15e67958eeec5a1b426a3f41680a53b0880efd2090857e"
+    },
+    {
+      "path": "domain_dicts/it.dict.yaml",
+      "source": "local",
+      "size": 3015,
+      "sha256": "31df17a453da045ac2f15f94c41fe54b0ef13da91e66fea6f3ba9763043d9279"
+    },
+    {
+      "path": "domain_dicts/lol_en.dict.yaml",
+      "source": "local",
+      "size": 3836,
+      "sha256": "78b242b92932734c85d2d7dcec09acb77cea8c9b3f5fa91622f949440bf05ec1"
+    },
+    {
+      "path": "domain_dicts/lol_items.dict.yaml",
+      "source": "local",
+      "size": 9796,
+      "sha256": "6260bd2724017c7c99d59b9bc54018bbdbce7ae454e762f563a749c5df5ba383"
+    },
+    {
+      "path": "domain_dicts/lol.dict.yaml",
+      "source": "local",
+      "size": 6639,
+      "sha256": "ad56c1dd9fa191f315ad32f8e591043f2c02c2defd48060ef16878df2ae825f8"
+    },
+    {
+      "path": "domain_dicts/mech.dict.yaml",
+      "source": "local",
+      "size": 2384,
+      "sha256": "3c282d4577fdd395945348856bb57a1c9d603d267707dd35da5c6ac30229d72a"
+    },
+    {
+      "path": "domain_dicts/medical.dict.yaml",
+      "source": "local",
+      "size": 2053,
+      "sha256": "9bf656f98d0fb78c76d1d240922cd8ee392e7c7348e198bb374c5d54f2a188a5"
+    },
+    {
+      "path": "domain_dicts/net_slang.dict.yaml",
+      "source": "local",
+      "size": 1623,
+      "sha256": "d19071b3fa459c5896e9e77b84a0267e0222d09a977032a242c89afd0584f9af"
+    },
+    {
+      "path": "domain_dicts/README.md",
+      "source": "local",
+      "size": 6081,
+      "sha256": "c57b28d32d2433d1e173768ddefaa14c2a7e4271ea87abd5a8d64759e5b54e0e"
+    },
+    {
+      "path": "domain_dicts/registry.json",
+      "source": "local",
+      "size": 4387,
+      "sha256": "2077a1dc09bc16c84a6a547f48ba2aff09b03e2107f4492140bf0608528a3ef5"
+    },
+    {
+      "path": "domain_dicts/se.dict.yaml",
+      "source": "local",
+      "size": 1961,
+      "sha256": "aafe62d43a3bedecb65c7d3f66a957daca9c065a62dcdbd3b3339b11ccb61631"
+    },
+    {
+      "path": "domain_dicts/sources/ai.txt",
+      "source": "local",
+      "size": 1774,
+      "sha256": "80d90e841962cfe32e346d3e47ca7668e7424fef829babaf610448269b00bdc0"
+    },
+    {
+      "path": "domain_dicts/sources/arc_raiders_en.txt",
+      "source": "local",
+      "size": 1252,
+      "sha256": "ba3337ff12fc5c9851dec9f8cf06b779150325342d8beba14bbba79fa3f96680"
+    },
+    {
+      "path": "domain_dicts/sources/arc_raiders.txt",
+      "source": "local",
+      "size": 1843,
+      "sha256": "61694f864d9727c29f7d9856ae3d9da96f92eb75b14c7a34e5e08cf3901331d1"
+    },
+    {
+      "path": "domain_dicts/sources/finance.txt",
+      "source": "local",
+      "size": 1463,
+      "sha256": "f02212cce948725300f614c5cc17a9da454a9b4a692583e11e9bf7ff7686fadb"
+    },
+    {
+      "path": "domain_dicts/sources/it.txt",
+      "source": "local",
+      "size": 2135,
+      "sha256": "b42fd4f8d552fad16c992c8ebce295cd4c5ce8207c03d2d0c9b7e90e08ef5f11"
+    },
+    {
+      "path": "domain_dicts/sources/lol_champions.txt",
+      "source": "local",
+      "size": 5749,
+      "sha256": "f58300a91c8d984405d555e5077896ee7c46514588677995a0d75a1e682cea95"
+    },
+    {
+      "path": "domain_dicts/sources/lol_en_terms.txt",
+      "source": "local",
+      "size": 500,
+      "sha256": "d8a523419d76545febadc5a5199c650b753fafe54ac38cd2637f7f274bc0624f"
+    },
+    {
+      "path": "domain_dicts/sources/lol_en.txt",
+      "source": "local",
+      "size": 3251,
+      "sha256": "253342b8f1fc1f51684311762aa915746950ea921ad92d38a8ce9293c6429106"
+    },
+    {
+      "path": "domain_dicts/sources/lol_items.txt",
+      "source": "local",
+      "size": 9639,
+      "sha256": "697e35fd96c9e5846fd30742097fec136600193643342a6917901539d176f52c"
+    },
+    {
+      "path": "domain_dicts/sources/lol_terms.txt",
+      "source": "local",
+      "size": 1083,
+      "sha256": "4e0d22a84bc9cbdba4896342f0e01a2eab812768486769939766d9b4a7797c7b"
+    },
+    {
+      "path": "domain_dicts/sources/mech.txt",
+      "source": "local",
+      "size": 2349,
+      "sha256": "28eab6460ff01a1f9fbff0caac11d992be796ca63eab9f3bdf908a05293b3070"
+    },
+    {
+      "path": "domain_dicts/sources/medical.txt",
+      "source": "local",
+      "size": 1322,
+      "sha256": "0f3b4eb83abb8e2f4a1ff28f52f9115af34ccfe025f607ed579b54264760ff57"
+    },
+    {
+      "path": "domain_dicts/sources/net_slang.txt",
+      "source": "local",
+      "size": 1591,
+      "sha256": "bff8e3dab1963cad77ab24a0e8081ccb9da2030385da3408fc5017cc00797720"
+    },
+    {
+      "path": "domain_dicts/sources/se.txt",
+      "source": "local",
+      "size": 1948,
+      "sha256": "9e8f4fd06f66237e7931dc45e71edf56d34e11933b42105e0b828d7f5b68e26d"
+    },
+    {
+      "path": "domain_dicts/sources/telecom.txt",
+      "source": "local",
+      "size": 1705,
+      "sha256": "fe9f413e7eb42033075af741476a5d8e88a46d83274a51366715b459263b5f19"
+    },
+    {
+      "path": "domain_dicts/telecom.dict.yaml",
+      "source": "local",
+      "size": 1768,
+      "sha256": "4be2d56caa59433622d8e860f0cd2dc24c1815caa524c99892a39978b4e1aefc"
+    },
+    {
+      "path": "double_pinyin_abc.schema.yaml",
+      "source": "rime_ice",
+      "size": 16092,
+      "sha256": "fc37dd64b683208a0ea6e96e77a59c39c1b68c6176f276bc2dc22e091f55ef58"
+    },
+    {
+      "path": "double_pinyin_flypy.schema.yaml",
+      "source": "rime_ice",
+      "size": 16262,
+      "sha256": "73c4f66483b7ff19c3bd64308df37de2d22693511711f75da657d1b179b88e32"
+    },
+    {
+      "path": "double_pinyin_jiajia.schema.yaml",
+      "source": "rime_ice",
+      "size": 16634,
+      "sha256": "4cf23dcc9cc640990fb62764cd1af60ec5cda839acf81add45e80c333ede7fda"
+    },
+    {
+      "path": "double_pinyin_mspy.schema.yaml",
+      "source": "rime_ice",
+      "size": 16304,
+      "sha256": "4ac404a2264858b4136b1003ca4b8b61960f654b196d0d979e2dae782ff7b1db"
+    },
+    {
+      "path": "double_pinyin_sogou.schema.yaml",
+      "source": "rime_ice",
+      "size": 16283,
+      "sha256": "5fbef7d040cbb6ae5db4b18b94c9968171ac8c646c72aa7b26a7c5d03c32b0d8"
+    },
+    {
+      "path": "double_pinyin_ziguang.schema.yaml",
+      "source": "rime_ice",
+      "size": 16670,
+      "sha256": "72218f6d1f1c022e017b523ae191677d36e907c6dde1c2fd577baa0bf9d205a5"
+    },
+    {
+      "path": "double_pinyin.schema.yaml",
+      "source": "rime_ice",
+      "size": 16274,
+      "sha256": "46393c3fb4d19349e89b14e7177d1e92fa09218a7964f0f8c891022aa1bfeb0c"
+    },
+    {
+      "path": "en_dicts/cn_en_abc.txt",
+      "source": "rime_ice",
+      "size": 14324,
+      "sha256": "3f53416ff5acebeb564ab894c10b33cd2b212bd6520012f62b6b9db324c1e9e8"
+    },
+    {
+      "path": "en_dicts/cn_en_double_pinyin.txt",
+      "source": "rime_ice",
+      "size": 14334,
+      "sha256": "eb91037140fefa1a9f62141f2e64e50da54a7aaabd58d40d0c03e06a8ec45943"
+    },
+    {
+      "path": "en_dicts/cn_en_flypy.txt",
+      "source": "rime_ice",
+      "size": 14323,
+      "sha256": "edeee1d7a84b378a248a3ea1384f22dcfde64694caee87fe05901a09a90cfc6f"
+    },
+    {
+      "path": "en_dicts/cn_en_jiajia.txt",
+      "source": "rime_ice",
+      "size": 14328,
+      "sha256": "d79db38e8202b0ec0bcce60310d3a50df6ea03a8dcbc69c128f073485dd659a5"
+    },
+    {
+      "path": "en_dicts/cn_en_mspy.txt",
+      "source": "rime_ice",
+      "size": 14322,
+      "sha256": "c21e2ea1c50e6fc718075876dec3efbaccd920767864240a814a1213825da5d0"
+    },
+    {
+      "path": "en_dicts/cn_en_sogou.txt",
+      "source": "rime_ice",
+      "size": 14323,
+      "sha256": "3aaf228f9a9816dd1685cbeecb8ec47b25bd8db44d71adc99987d13f56e9eaea"
+    },
+    {
+      "path": "en_dicts/cn_en_ziguang.txt",
+      "source": "rime_ice",
+      "size": 14323,
+      "sha256": "401670289d24c6e02bdc197cf9d597636b340f84c49dac42596cbe94a64a995d"
+    },
+    {
+      "path": "en_dicts/cn_en.txt",
+      "source": "rime_ice",
+      "size": 16050,
+      "sha256": "e52ffc88598eb3d4db476a10064df3e8bbb6c23bc4c3969723f3dfab45ad4089"
+    },
+    {
+      "path": "en_dicts/en_ext.dict.yaml",
+      "source": "rime_ice",
+      "size": 52736,
+      "sha256": "67151f461391047171c18541673f0cc2d10b52b9860e489d7ddd75a1b11354ad"
+    },
+    {
+      "path": "en_dicts/en.dict.yaml",
+      "source": "rime_ice",
+      "size": 371066,
+      "sha256": "1049164da983c1c5a933d6401df9a8e5f8a378b0c67b102e0f75f0a65226ec44"
+    },
+    {
+      "path": "enword.dict.yaml",
+      "source": "local",
+      "size": 498811,
+      "sha256": "9997c26e02c1a6e76c8314e87ac5a68c76cb23eac8c2ae84e5ff49381d6a872b"
+    },
+    {
+      "path": "enword.schema.yaml",
+      "source": "local",
+      "size": 1142,
+      "sha256": "923e60b3f3b45964e6b822604b635d1a89f2787cd7e6ebbfa85ce75893f02e92"
+    },
+    {
+      "path": "lua/autocap_filter.lua",
+      "source": "rime_ice",
+      "size": 2404,
+      "sha256": "8b1cb8d836d0e544cc63278f31ab0c6e32a877083972535aa88049b4a6b37663"
+    },
+    {
+      "path": "lua/calc_translator.lua",
+      "source": "rime_ice",
+      "size": 6747,
+      "sha256": "590aab2de4527e9c0832f872d676b8951871104b29b95f258392269cc9e1e4ee"
+    },
+    {
+      "path": "lua/cn_en_spacer.lua",
+      "source": "rime_ice",
+      "size": 922,
+      "sha256": "5e90e53872c749c7ab212dce8a741a09db4c9fe3c96e7746e7c847723e79cf62"
+    },
+    {
+      "path": "lua/cold_word_drop/drop_words.lua",
+      "source": "local",
+      "size": 65,
+      "sha256": "c54cc787cf23a28321b42e256a094c4aadbf27a836f9852ea7b8a48e433ee591"
+    },
+    {
+      "path": "lua/cold_word_drop/filter.lua",
+      "source": "local",
+      "size": 2496,
+      "sha256": "cb862d048c0b670a22b329992efe436d5e9107bf24d83f6d5f00213139ad5e82"
+    },
+    {
+      "path": "lua/cold_word_drop/hide_words.lua",
+      "source": "local",
+      "size": 109,
+      "sha256": "26df6ed82bbc646e29aa647be35df9076f6195e520489ccd9022dc081a02cb30"
+    },
+    {
+      "path": "lua/cold_word_drop/logger.lua",
+      "source": "local",
+      "size": 1233,
+      "sha256": "f4be75968364390d7d48bb83b789e4834f9b3f8cd577fb0caac7a00ea1eca312"
+    },
+    {
+      "path": "lua/cold_word_drop/metatable.lua",
+      "source": "local",
+      "size": 3705,
+      "sha256": "66d88f4d9dc0bf7c37e8f5ca9ab3c237ca995a28468c53f57cc3aa3937b798cb"
+    },
+    {
+      "path": "lua/cold_word_drop/processor.lua",
+      "source": "local",
+      "size": 4805,
+      "sha256": "3af3de687ad7feba4e9f49e7b2768e9137d1447bbeede7f81f8c10206c0747f0"
+    },
+    {
+      "path": "lua/cold_word_drop/reduce_freq_words.lua",
+      "source": "local",
+      "size": 113,
+      "sha256": "2124f57446510ceae3ed5f8383237fdcaec68e54cfd0d66218b14f4f011872ca"
+    },
+    {
+      "path": "lua/cold_word_drop/string.lua",
+      "source": "local",
+      "size": 983,
+      "sha256": "a84155b7fe1e6f3f1eed6cfa89efa3b72536d37d37f8b47674cdc4472a44ab16"
+    },
+    {
+      "path": "lua/convert_ar_num_to_zh.lua",
+      "source": "rime_ice",
+      "size": 2892,
+      "sha256": "858f0fad1b9d2fbe1f065f1015e32699ec32e174bb14d80ba88c45614ad616f0"
+    },
+    {
+      "path": "lua/corrector.lua",
+      "source": "rime_ice",
+      "size": 20009,
+      "sha256": "e9d7a25a1f71473d5e0b7195a1b190ff96d0ad12f4f7bcddcf1df41fa835e051"
+    },
+    {
+      "path": "lua/date_translator.lua",
+      "source": "rime_ice",
+      "size": 6077,
+      "sha256": "025de762f549b2b1a922f695a0f6b196824092455090a6e143c3d4c15ba56712"
+    },
+    {
+      "path": "lua/debuger.lua",
+      "source": "rime_ice",
+      "size": 277,
+      "sha256": "833af467f40a6c84332788ae0e8ab18b761da5d81972b6f35492f5ec6ce15a65"
+    },
+    {
+      "path": "lua/en_assist.lua",
+      "source": "local",
+      "size": 14699,
+      "sha256": "d22103797c72941107b758724b526e5e07495ac5bbe03d6d09466fafb9a95055"
+    },
+    {
+      "path": "lua/en_spacer.lua",
+      "source": "rime_ice",
+      "size": 669,
+      "sha256": "8bcda9df7bff13a69d429fc4119db3532a7aeb2360dbc0a401937f2c3c6231d4"
+    },
+    {
+      "path": "lua/en_words.lua",
+      "source": "local",
+      "size": 469108,
+      "sha256": "1562a9c5a02178da9527db40ba348853ea2bc204c698bfbe4ee2283c8710bdb3"
+    },
+    {
+      "path": "lua/force_gc.lua",
+      "source": "rime_ice",
+      "size": 250,
+      "sha256": "bdffdf8342eb2167343de3a3cc5529ccfdde13afc0ea0dac3f917419eba0f382"
+    },
+    {
+      "path": "lua/is_in_user_dict.lua",
+      "source": "rime_ice",
+      "size": 761,
+      "sha256": "78c0c16daa3fdfba6de0d358487e4377277d2245f536807c363610d8a954c7f7"
+    },
+    {
+      "path": "lua/long_word_filter.lua",
+      "source": "rime_ice",
+      "size": 1817,
+      "sha256": "f024cec6fe1a0e3396eac7450dc41f8e6df13c6735ba64615778e3416dcfcd81"
+    },
+    {
+      "path": "lua/lunar.db",
+      "source": "rime_ice",
+      "size": 722428,
+      "sha256": "30e66ebc3c7223397f2d98368e159ae6d636571056bbe6885f1fcafad56ad1c9"
+    },
+    {
+      "path": "lua/lunar.lua",
+      "source": "rime_ice",
+      "size": 3700,
+      "sha256": "27e7c5bfa1e872e4e03a7218a3f7e8c02aab41eafe043e96a6f376b6cddc134c"
+    },
+    {
+      "path": "lua/number_translator.lua",
+      "source": "rime_ice",
+      "size": 7459,
+      "sha256": "d02db7263592bdffd97686e8cec2c33346b846cb5d932cd2b3a7c562371b9770"
+    },
+    {
+      "path": "lua/pin_cand_filter.lua",
+      "source": "rime_ice",
+      "size": 13060,
+      "sha256": "91e3f824a84fd4c54cfa275442f57817824d9ad764544103e468a1d3507285bf"
+    },
+    {
+      "path": "lua/pinyin_syllables.lua",
+      "source": "local",
+      "size": 1976,
+      "sha256": "f521004a3478307d6a9a0460e8fd8311af330cba3163872a4e5b71e6f95c658e"
+    },
+    {
+      "path": "lua/reduce_english_filter.lua",
+      "source": "rime_ice",
+      "size": 6299,
+      "sha256": "cf7fc268192c70fb1411942c067773e0cabcde6a9c2282a252baa148253970f3"
+    },
+    {
+      "path": "lua/search.lua",
+      "source": "rime_ice",
+      "size": 12138,
+      "sha256": "30d4619ab5c636185d5ea28d8ed5f3a7b56292112905096bcd76e717b757bf82"
+    },
+    {
+      "path": "lua/select_character.lua",
+      "source": "rime_ice",
+      "size": 2587,
+      "sha256": "9040f2c9318a4ab010f8eac7cce62020cc9a17acc3b7beeb2ba1969fe45e9304"
+    },
+    {
+      "path": "lua/t9_preedit.lua",
+      "source": "rime_ice",
+      "size": 689,
+      "sha256": "9b69b73950ce23fb2e225263bcf19792cf2faa28a42162fcb6c2c11416123a53"
+    },
+    {
+      "path": "lua/unicode.lua",
+      "source": "rime_ice",
+      "size": 1484,
+      "sha256": "ce41d6f27703c78f3fcb814a08af6307a2b9b0c97e63e9fc3cafb1c65befaa7d"
+    },
+    {
+      "path": "lua/uuid.lua",
+      "source": "rime_ice",
+      "size": 929,
+      "sha256": "85a950bc871096f4f70bc1f935540f01944536a7e818d30c5eb3d0a71a7900e2"
+    },
+    {
+      "path": "lua/v_filter.lua",
+      "source": "rime_ice",
+      "size": 1344,
+      "sha256": "3d1f9a1cda532e0c0eab9b774d727ab37c2a9e468e1219407c5c8fadb964b2e5"
+    },
+    {
+      "path": "melt_eng.dict.yaml",
+      "source": "rime_ice",
+      "size": 288,
+      "sha256": "e23bd4ea294d5e04e7b50fbd160fb253e489f44f28c2b8911af276d96db04973"
+    },
+    {
+      "path": "melt_eng.schema.yaml",
+      "source": "rime_ice",
+      "size": 9189,
+      "sha256": "81d01938e2c06c6b8c1cef15fee21955e3d6878cfa78e46545fffc3f51769829"
+    },
+    {
+      "path": "opencc/emoji.json",
+      "source": "rime_ice",
+      "size": 352,
+      "sha256": "79fe3b878625d8f96d70aeb6c4d1929ab2a582f8b935d309125b6ccffd799602"
+    },
+    {
+      "path": "opencc/emoji.txt",
+      "source": "rime_ice",
+      "size": 132908,
+      "sha256": "09e29b83ad367ea273e9ab438e572a7621649d93b36924ead28852762d2898b1"
+    },
+    {
+      "path": "opencc/others.txt",
+      "source": "rime_ice",
+      "size": 45735,
+      "sha256": "9595273a49139e1184bca0f1923660793b3873d7b4996d0a5dd665e777d4e55c"
+    },
+    {
+      "path": "predict-merged.db",
+      "source": "local",
+      "size": 946144,
+      "sha256": "27ec860329726787840afaabea39f1c0623c62982fc7579d72533d38dd65ae6d"
+    },
+    {
+      "path": "predict-zhs.db",
+      "source": "local",
+      "size": 535360,
+      "sha256": "76ab50e0fac3d2df0143ab4469e8b20ae73223450c3cf33d8a18e9815525e36e"
+    },
+    {
+      "path": "radical_pinyin.dict.yaml",
+      "source": "rime_ice",
+      "size": 2167717,
+      "sha256": "298bb907aff1d17fdc34e097f35dcfd3547e8a28d2640fa2c87340ce7e2ce058"
+    },
+    {
+      "path": "radical_pinyin.schema.yaml",
+      "source": "rime_ice",
+      "size": 9248,
+      "sha256": "e5e0c5740a0114fb560870d95ff1efffd0a3951496268b98c9e8a43fdc52b240"
+    },
+    {
+      "path": "rime_ice.custom.yaml",
+      "source": "local",
+      "size": 2863,
+      "sha256": "7851e352358b555e546afe5885f43e1a27a6609732a212414e61265ad41de893"
+    },
+    {
+      "path": "rime_ice.dict.yaml",
+      "source": "local",
+      "size": 2414,
+      "sha256": "175ec25107acab2601c872760000b016a5505a52e4b2f623487e2727deef8d75"
+    },
+    {
+      "path": "rime_ice.schema.yaml",
+      "source": "rime_ice",
+      "size": 19484,
+      "sha256": "ec4b0dd02ac287f53fe401f315cde648913eb60bb8cf8d9a8a613d1eb4f9698b"
+    },
+    {
+      "path": "symbols_caps_v.yaml",
+      "source": "rime_ice",
+      "size": 29731,
+      "sha256": "1423988324bd447535810f0dbcbc71b228eef821be2c122511707c0c7d4e684a"
+    },
+    {
+      "path": "symbols_v.yaml",
+      "source": "local",
+      "size": 38007,
+      "sha256": "ed87305f69b3a8b23cd55ca3e1839a98a95190a8f87ac59a1fd5f56974055d16"
+    },
+    {
+      "path": "t9.schema.yaml",
+      "source": "rime_ice",
+      "size": 3969,
+      "sha256": "56bc593d2c846666361b3394bdc0bdb0c6f1a663f1fd810dceab2d222b5bf8f6"
+    },
+    {
+      "path": "tools/apply_emoji.py",
+      "source": "local",
+      "size": 10104,
+      "sha256": "6baaff2307d2fe6076f0cccf1b3b5982b0edab4bb1040727c8bbdfd9f35ef830"
+    },
+    {
+      "path": "tools/dict_info.py",
+      "source": "local",
+      "size": 17890,
+      "sha256": "d6ccbb92b1fea1a7eb22b8a46f8a50399a3286358be6f7e59f18dbd1f64399df"
+    },
+    {
+      "path": "tools/import_dict.py",
+      "source": "local",
+      "size": 21980,
+      "sha256": "ff1e4f9efb76731ab73b3d519510dab51cb0400afcef73f1129132ba93d0b1e3"
+    },
+    {
+      "path": "tools/make_lol_sources.py",
+      "source": "local",
+      "size": 6013,
+      "sha256": "cb2d92211cc5c4a9f804f3b2f67f9baed204b3da07b1859141c2fa1101e4556c"
+    },
+    {
+      "path": "tools/make_mixed_data.py",
+      "source": "local",
+      "size": 7003,
+      "sha256": "d83b9413772bda8dc56e32ca799fcb4c0743284cebdbd5bbb9fa2df6cec91aa4"
+    },
+    {
+      "path": "tools/make_mixed_schema.py",
+      "source": "local",
+      "size": 9450,
+      "sha256": "fb93f42a361e800baf9df70eca15ea5652cdbe28f87c8abcfcd581ddca8868a9"
+    },
+    {
+      "path": "tools/make_oss_dicts.py",
+      "source": "local",
+      "size": 6411,
+      "sha256": "c7aae811a31b06a96807f37d6fa4dd0a9a52dcfb7cd13232695506d73af5044a"
+    },
+    {
+      "path": "tools/selfcheck.py",
+      "source": "local",
+      "size": 6228,
+      "sha256": "a2128b69c75690cfff14aedbb4b2d65b71a899ecfef7b2ad98532d45443e4318"
+    },
+    {
+      "path": "tools/test_adapt.py",
+      "source": "local",
+      "size": 5226,
+      "sha256": "6cfa82d2dda6bd164d330880661eae0d03176ac1fbb21611abcc33bfb33f33f5"
+    },
+    {
+      "path": "tools/test_input.py",
+      "source": "local",
+      "size": 22099,
+      "sha256": "be58e114ed922a7f5a9e167d1a96f5fc6700e0a99b963a4cabc90d0da3e331a5"
+    },
+    {
+      "path": "weasel.custom.yaml",
+      "source": "local",
+      "size": 332,
+      "sha256": "830efba7cef5afbdb8b57d9bf6629275c112bd7cd660bbc00e11d4df2ca8b927"
+    },
+    {
+      "path": "weasel.yaml",
+      "source": "rime_ice",
+      "size": 26333,
+      "sha256": "dbb76467f7c23ab41dfe795680dc53528d832cfa0b0ed9f4ac638fad3fb55697"
+    },
+    {
+      "path": "zh_en.custom.yaml",
+      "source": "local",
+      "size": 961,
+      "sha256": "15113aa4d2ca681a1d6ea01259a806e44a2a45063771f4a22d763e4f6a721b7f"
+    },
+    {
+      "path": "zh_en.schema.yaml",
+      "source": "local",
+      "size": 22230,
+      "sha256": "c5c7a13cdf7df27026eb6bc4ee117a82c3712d05a739d25d02a744e89ebc05ca"
+    }
+  ]
+}

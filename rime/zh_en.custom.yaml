@@ -1,0 +1,29 @@
+# ============================================================
+#  中英混输方案（zh_en）补丁层
+#
+#  zh_en.schema.yaml 是由 tools/make_mixed_schema.py 生成的，
+#  直接改它会在下次生成时被覆盖。要长期微调，就写在这里。
+#  改完记得重新部署。
+# ============================================================
+
+patch:
+
+  # 英文补全候选数（默认 6）
+  "en_assist/max_cands": 6
+
+  # 常用微调示例，按需取消注释：
+  #
+  # 关掉键盘误打纠正，只保留补全
+  # "en_assist/enable_typo": false
+  #
+  # 让英文候选永远插在第一位（不管输入是不是拼音）
+  # "en_assist/short_limit": 0
+  #
+  # 换联想词库（简繁合并版）
+  # "predictor/db": predict-merged.db
+  #
+  # 候选数从 7 改成 5
+  # "menu/page_size": 5
+  #
+  # 再打开几种模糊音（等价于 make_mixed_schema.py --fuzzy full 的一部分）
+  # "speller/algebra/@before 0": derive/^([zcs])h/$1/

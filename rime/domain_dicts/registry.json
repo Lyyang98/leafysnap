@@ -1,0 +1,172 @@
+{
+  "domains": [
+    {
+      "name": "ai",
+      "title": "人工智能",
+      "enabled": true,
+      "weight": 650,
+      "entries": 98,
+      "file": "domain_dicts/ai.dict.yaml",
+      "mount": "domain_dicts/ai",
+      "sources": [
+        "domain_dicts/sources/ai.txt"
+      ],
+      "imported_at": "2026-12-11T09:55:08"
+    },
+    {
+      "name": "arc_raiders",
+      "title": "弧光猎人·中文",
+      "enabled": true,
+      "weight": 750,
+      "entries": 109,
+      "file": "domain_dicts/arc_raiders.dict.yaml",
+      "mount": "domain_dicts/arc_raiders",
+      "sources": [
+        "domain_dicts/sources/arc_raiders.txt"
+      ],
+      "imported_at": "2026-12-11T09:55:04"
+    },
+    {
+      "name": "arc_raiders_en",
+      "title": "弧光猎人·英文",
+      "enabled": true,
+      "weight": 700,
+      "entries": 50,
+      "file": "domain_dicts/arc_raiders_en.dict.yaml",
+      "mount": "domain_dicts/arc_raiders_en",
+      "sources": [
+        "domain_dicts/sources/arc_raiders_en.txt"
+      ],
+      "imported_at": "2026-12-11T09:55:04"
+    },
+    {
+      "name": "finance",
+      "title": "金融/财经",
+      "enabled": true,
+      "weight": 600,
+      "entries": 122,
+      "file": "domain_dicts/finance.dict.yaml",
+      "sources": [
+        "domain_dicts/sources/finance.txt"
+      ],
+      "imported_at": "2026-12-11T00:51:52"
+    },
+    {
+      "name": "it",
+      "title": "计算机/网络/编程",
+      "enabled": true,
+      "weight": 600,
+      "entries": 179,
+      "file": "domain_dicts/it.dict.yaml",
+      "sources": [
+        "domain_dicts/sources/it.txt"
+      ],
+      "imported_at": "2026-12-11T00:51:51"
+    },
+    {
+      "name": "lol",
+      "title": "英雄联盟",
+      "enabled": true,
+      "weight": 800,
+      "entries": 407,
+      "file": "domain_dicts/lol.dict.yaml",
+      "mount": "domain_dicts/lol",
+      "sources": [
+        "domain_dicts/sources/lol_champions.txt",
+        "domain_dicts/sources/lol_terms.txt"
+      ],
+      "imported_at": "2026-12-11T10:07:16"
+    },
+    {
+      "name": "lol_en",
+      "title": "英雄联盟·英文",
+      "enabled": true,
+      "weight": 750,
+      "entries": 199,
+      "file": "domain_dicts/lol_en.dict.yaml",
+      "mount": "domain_dicts/lol_en",
+      "sources": [
+        "domain_dicts/sources/lol_en.txt",
+        "domain_dicts/sources/lol_en_terms.txt"
+      ],
+      "imported_at": "2026-12-11T09:58:51"
+    },
+    {
+      "name": "lol_items",
+      "title": "英雄联盟·装备",
+      "enabled": true,
+      "weight": 420,
+      "entries": 515,
+      "file": "domain_dicts/lol_items.dict.yaml",
+      "mount": "domain_dicts/lol_items",
+      "sources": [
+        "domain_dicts/sources/lol_items.txt"
+      ],
+      "imported_at": "2026-12-11T09:58:51"
+    },
+    {
+      "name": "mech",
+      "title": "机械设计",
+      "enabled": true,
+      "weight": 650,
+      "entries": 147,
+      "file": "domain_dicts/mech.dict.yaml",
+      "mount": "domain_dicts/mech",
+      "sources": [
+        "domain_dicts/sources/mech.txt"
+      ],
+      "imported_at": "2026-12-11T09:55:08"
+    },
+    {
+      "name": "medical",
+      "title": "医学/临床",
+      "enabled": true,
+      "weight": 600,
+      "entries": 125,
+      "file": "domain_dicts/medical.dict.yaml",
+      "sources": [
+        "domain_dicts/sources/medical.txt"
+      ],
+      "imported_at": "2026-12-11T00:51:51"
+    },
+    {
+      "name": "net_slang",
+      "title": "网络用语",
+      "enabled": true,
+      "weight": 700,
+      "entries": 102,
+      "file": "domain_dicts/net_slang.dict.yaml",
+      "mount": "domain_dicts/net_slang",
+      "sources": [
+        "domain_dicts/sources/net_slang.txt"
+      ],
+      "imported_at": "2026-12-11T09:55:04"
+    },
+    {
+      "name": "se",
+      "title": "软件工程",
+      "enabled": true,
+      "weight": 650,
+      "entries": 103,
+      "file": "domain_dicts/se.dict.yaml",
+      "mount": "domain_dicts/se",
+      "sources": [
+        "domain_dicts/sources/se.txt"
+      ],
+      "imported_at": "2026-12-11T09:55:08"
+    },
+    {
+      "name": "telecom",
+      "title": "通信",
+      "enabled": true,
+      "weight": 650,
+      "entries": 97,
+      "file": "domain_dicts/telecom.dict.yaml",
+      "mount": "domain_dicts/telecom",
+      "sources": [
+        "domain_dicts/sources/telecom.txt"
+      ],
+      "imported_at": "2026-12-11T09:55:08"
+    }
+  ]
+}

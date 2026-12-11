@@ -1,0 +1,7 @@
+# 配置文件仓库：不做任何换行符转换，保证字节与 Rime 期望的一致
+* -text
+
+# 二进制 / 词库数据库
+*.db      binary
+*.bin     binary
+*.exe     binary

@@ -1,0 +1,65 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 领域词库：弧光猎人·英文
+# 由 tools/import_dict.py 生成，请勿直接手改；改完源词表后重新导入。
+# 源文件与导入参数记录在 domain_dicts/registry.json。
+---
+name: arc_raiders_en
+version: "2026-12-11"
+sort: by_weight
+columns:
+  - text
+  - code
+  - weight
+...
+Arc Raiders	arcraiders	820
+Raider	raider	820
+Raiders	raiders	760
+Speranza	speranza	800
+ARC	arc	780
+extraction	extraction	800
+extract	extract	760
+loot	loot	820
+looting	loot	740
+raid	raid	800
+squad	squad	780
+matchmaking	matchmaking	780
+duo	duo	740
+solo	solo	760
+betrayal	betrayal	760
+revive	revive	800
+downed	downed	780
+boss	boss	780
+elite	elite	760
+weakpoint	weakpoint	760
+armor	armor	780
+ammo	ammo	800
+headshot	headshot	800
+recoil	recoil	790
+marksman	marksman	760
+sniper	sniper	790
+shotgun	shotgun	790
+assault	assault	740
+pistol	pistol	780
+melee	melee	780
+consumable	consumable	760
+medkit	medkit	800
+battery	battery	760
+buff	buff	760
+debuff	debuff	740
+season	season	780
+blueprint	blueprint	780
+workbench	workbench	790
+crafting	crafting	790
+stash	stash	800
+inventory	inventory	800
+backpack	backpack	800
+keycard	keycard	780
+loadout	loadout	800
+attachment	attachment	780
+suppressor	suppressor	760
+scope	scope	760
+grenade	grenade	780
+flare	flare	760
+tactical	tactical	760

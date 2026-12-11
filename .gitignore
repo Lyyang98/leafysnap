@@ -1,0 +1,26 @@
+# ---- 打包产物 ----
+dist/
+
+# ---- Rime 运行时产物（部署时自动生成，切勿入库）----
+build/
+rime/build/
+*.userdb/
+sync/
+rime.weasel.log
+rime.weasel.prn
+rime.weasel.json
+user.yaml
+installation.yaml
+_leafysnap-backup-*/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- 系统杂物 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.orig
+*.bak
