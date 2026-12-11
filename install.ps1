@@ -497,9 +497,14 @@ try {
         $before = $null
         if (Test-Path -LiteralPath $prism) { $before = (Get-Item -LiteralPath $prism).LastWriteTimeUtc }
         try {
-            $proc = Start-Process -FilePath $weasel.Deployer -ArgumentList '/deploy' -PassThru -WindowStyle Hidden
-            $null = $proc.WaitForExit(900000)
-            try { Write-Step ("WeaselDeployer 退出码：" + $proc.ExitCode) } catch { }
+            $proc = Start-Process -FilePath $weasel.Deployer -ArgumentList '/deploy' -PassThru
+            $finished = $proc.WaitForExit(300000)
+            if ($finished) {
+                try { Write-Step ("WeaselDeployer 退出码：" + $proc.ExitCode) } catch { }
+            } else {
+                Write-Warn2 '部署超过 300 秒仍未结束，已强制结束（之后可手动重新部署）'
+                try { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } catch { }
+            }
         } catch {
             Write-Warn2 ("调用部署程序失败：" + $_.Exception.Message)
         }

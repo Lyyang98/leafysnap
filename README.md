@@ -9,7 +9,7 @@ cd leafysnap
 .\install.ps1
 ```
 
-不想用 Git？下载 Release 里的 `leafysnap-<版本>-full.zip`，解压后双击 `install.cmd` 就行。
+不想用 Git？下载 Release 里的 `leafysnap-<版本>-setup.exe`，双击装完就好（也有 `-full.zip`，解压双击 `install.cmd`）。
 
 ---
 
@@ -35,7 +35,17 @@ cd leafysnap
 
 ## 安装
 
-### 方式一：Git（推荐）
+### 1. setup.exe（推荐，最省事）
+
+下载 Release 里的 `leafysnap-<版本>-setup.exe`，双击，下一步到底。
+
+- 目标目录自动取小狼毫的用户目录（注册表里自定义过的也能对上）
+- 装完自动打开一个控制台窗口完成部署，首次编译词库 1~3 分钟
+- 会出现在「应用和功能」里，卸载只删配置，不删你的用户词库
+- 静默安装：`leafysnap-1.0.0-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`
+- 自定义目录：`/DIR="D:\Rime"`；目录与小狼毫当前配置目录不一致时不会自动部署
+
+### 2. Git（想改配置就选这个）
 
 ```powershell
 git clone git@github.com:Lyyang98/leafysnap.git
@@ -55,12 +65,11 @@ cd leafysnap
 .\install.ps1 -Test            # 装完顺便跑真实打字测试
 ```
 
-### 方式二：一键安装包
+### 3. 完整 zip（断网环境）
 
-从 [Releases](../../releases) 下载 `leafysnap-<版本>-full.zip` → 解压 → **双击 `install.cmd`**。
-断网也能装。
+`leafysnap-<版本>-full.zip` → 解压 → 双击 `install.cmd`。
 
-### 方式三：只更新已有配置
+### 4. 只更新已有配置
 
 ```powershell
 git pull
@@ -78,20 +87,20 @@ git pull
 1. 如果输入法列表里还没有「小狼毫」：`Win+I` → 时间和语言 → 语言和区域 → 中文(简体) → 添加键盘 → 小狼毫
 2. `Win + 空格` 切过去，试打：`zongguo`（中国）、`hlelo`（hello）、`neicunxielou`（内存泄漏）
 3. `F4` 看看方案选单，联想 / emoji / 简繁都在里面
+## 打包产物
 
----
+```powershell
+.\scripts\build-release.ps1      # 两个 zip
+.\scripts\build-installer.ps1    # setup.exe（需要 Inno Setup 6）
+```
 
-## 两种安装包
-
-| 包 | 体积 | 说明 |
+| 产物 | 体积 | 说明 |
 |---|---|---|
-| `leafysnap-<版本>-full.zip` | ~16 MB（解压 ~51 MB） | 所有词库都带上，**断网可装** |
-| `leafysnap-<版本>-slim.zip` | ~2 MB | 只带你自己的定制，安装时自动从上游补基础词库（需要能访问 `raw.githubusercontent.com`） |
+| `leafysnap-<版本>-setup.exe` | 14.4 MB | 双击安装，带卸载入口，可静默部署 |
+| `leafysnap-<版本>-full.zip` | 16.8 MB | 解压双击 `install.cmd`，**断网可装** |
+| `leafysnap-<版本>-slim.zip` | 1.7 MB | 只带定制，安装时联网补基础词库（需访问 `raw.githubusercontent.com`） |
 
-自己打包：`.\scripts\build-release.ps1` → 产物在 `dist/`，附 `SHA256SUMS.txt`。
-
----
-
+产物在 `dist/`，附 `SHA256SUMS.txt`。打 exe 需要 Inno Setup 6：`winget install JRSoftware.InnoSetup`。
 ## 仓库结构
 
 ```
@@ -115,6 +124,7 @@ leafysnap/
 │  ├─ opencc/ data/           emoji 转换表、英文词频、LoL 数据
 │  ├─ tools/                  导入器 / 自检 / 模拟打字测试
 │  └─ docs/                   中英混输设计说明、领域词库来源
+├─ installer/                 ← 打包成 setup.exe 用（Inno Setup 脚本 + 部署前后步骤）
 ├─ scripts/
 │  ├─ fetch-upstream.ps1    ← 从上游补基础文件（多镜像重试）
 │  ├─ export.ps1            ← 把本机 %APPDATA%\Rime 的改动导出回仓库
