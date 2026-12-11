@@ -177,6 +177,7 @@ git commit -am "chore: 升级 rime-ice"
 | [docs/安装与部署.md](docs/安装与部署.md) | 全新机器从零装好；手动部署；恢复与卸载 |
 | [docs/使用手册.md](docs/使用手册.md) | 按键表、联想、emoji、领域词库、中英混输怎么用 |
 | [docs/维护与更新.md](docs/维护与更新.md) | 改配置、加词库、升级上游、打包发布 |
+| [docs/打包与发版.md](docs/打包与发版.md) | **重新打包的完整流程**：两条命令、构建链路、四个坑、发版清单 |
 | [docs/故障排查.md](docs/故障排查.md) | 部署失败、联想不出、emoji 方块、词打不出来… |
 | [rime/docs/中英混输方案.md](rime/docs/中英混输方案.md) | 设计说明：中英边界怎么判定、为什么是 filter |
 | [rime/docs/领域词库来源.md](rime/docs/领域词库来源.md) | 每个领域词库的词从哪来 |
