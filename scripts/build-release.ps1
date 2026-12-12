@@ -127,6 +127,12 @@ function New-Package([string]$mode) {
         $bytes += $f.Length
     }
 
+    # 打包策略：个人词库 / 审核字典 / 大模型不进包
+    $pkgFilter = Join-Path $RepoRoot 'scripts\apply-packaging-filter.ps1'
+    if (Test-Path -LiteralPath $pkgFilter) {
+        Push-Location $RepoRoot
+        try { & $pkgFilter -StageDir $stage } finally { Pop-Location }
+    }
     $zipName = "leafysnap-$Version-$mode.zip"
     $zipPath = Join-Path $OutDir $zipName
     if (Test-Path -LiteralPath $zipPath) { Remove-Item -LiteralPath $zipPath -Force }

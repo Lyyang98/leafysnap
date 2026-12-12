@@ -107,6 +107,12 @@ foreach ($s in 'pre-install.ps1', 'post-install.ps1', 'deploy.cmd', 'merge-local
     if (-not (Test-Path -LiteralPath $src)) { throw "缺少安装器脚本：$src" }
     Copy-Item -LiteralPath $src -Destination (Join-Path (Join-Path $stage 'installer') $s) -Force
 }
+    # 打包策略：个人词库 / 审核字典 / 大模型不进包
+    $pkgFilter = Join-Path $RepoRoot 'scripts\apply-packaging-filter.ps1'
+    if (Test-Path -LiteralPath $pkgFilter) {
+        Push-Location $RepoRoot
+        try { & $pkgFilter -StageDir $stage } finally { Pop-Location }
+    }
 Write-Host ("  暂存完成：{0} 个配置文件" -f $count)
 
 if ($StageOnly) {
