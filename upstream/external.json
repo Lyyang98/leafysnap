@@ -1,0 +1,23 @@
+{
+    "schema_version":  1,
+    "note":  "体积超过 GitHub 限制、不能进仓库也不进安装包的外部数据；由 scripts/fetch-grammar.ps1 按需下载。",
+    "assets":  [
+                   {
+                       "name":  "wanxiang-lts-zh-hans.gram",
+                       "dest":  "wanxiang-lts-zh-hans.gram",
+                       "size":  383928364,
+                       "sha256":  "9dee9f9135e46dd953cfd4d233d566d839f2447738503d6047211b2313ef8bf6",
+                       "license":  "CC BY 4.0",
+                       "source":  "amzxyz/rime-wanxiang-data @ LTS",
+                       "homepage":  "https://github.com/amzxyz/rime-wanxiang-data",
+                       "urls":  [
+                                    "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram",
+                                    "https://gh-proxy.com/https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram",
+                                    "https://ghfast.top/https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram",
+                                    "https://ghproxy.net/https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram"
+                                ],
+                       "required":  false,
+                       "description":  "万象 LTS 中文语法模型（librime-octagram），约 366 MB。缺了不影响打字，只是没有长句搭配排序。"
+                   }
+               ]
+}

@@ -33,7 +33,9 @@ param(
     [string]$Version,
     [string]$OutDir,
     [string]$IsccPath,
-    [switch]$StageOnly
+    [switch]$StageOnly,
+    [switch]$SkipPreflight,
+    [switch]$AutoSync
 )
 
 $ErrorActionPreference = 'Stop'
@@ -52,6 +54,25 @@ if (-not $Version) {
 }
 if (-not $OutDir) { $OutDir = Join-Path $RepoRoot 'dist' }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+
+# ---------- 0. 打包前检查：本机自定义词库 / 挂载 / registry 是否都进了仓库 ----------
+if (-not $SkipPreflight) {
+    $pf = Join-Path $PSScriptRoot 'preflight.ps1'
+    if (Test-Path -LiteralPath $pf) {
+        & $pf -RepoRoot $RepoRoot
+        if ($LASTEXITCODE -ne 0) {
+            if ($AutoSync) {
+                Write-Host ''
+                Write-Host '  本机与仓库不一致，先自动导出一次…' -ForegroundColor Yellow
+                & (Join-Path $PSScriptRoot 'export.ps1')
+                & $pf -RepoRoot $RepoRoot
+                if ($LASTEXITCODE -ne 0) { throw '自动导出后检查仍未通过，已停止打包。' }
+            } else {
+                throw '打包前检查未通过（见上）。先运行 .\scripts\export.ps1，或加 -AutoSync 让脚本自动同步。'
+            }
+        }
+    }
+}
 
 # ---------- 1. 暂存目录 ----------
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('leafysnap-iss-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -78,8 +99,11 @@ Get-ChildItem -LiteralPath $RimeTree -Recurse -File | ForEach-Object {
 New-Item -ItemType Directory -Force -Path (Join-Path $stage 'upstream') | Out-Null
 Copy-Item -LiteralPath $ManifestPath -Destination (Join-Path $stage 'upstream\manifest.json') -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $stage 'installer') | Out-Null
-foreach ($s in 'pre-install.ps1', 'post-install.ps1', 'deploy.cmd') {
-    $src = Join-Path $RepoRoot ('installer\' + $s)
+Copy-Item -LiteralPath (Join-Path $RepoRoot 'scripts\fetch-grammar.ps1') -Destination (Join-Path $stage 'installer\fetch-grammar.ps1') -Force
+Copy-Item -LiteralPath (Join-Path $RepoRoot 'upstream\external.json') -Destination (Join-Path $stage 'installer\external.json') -Force
+Set-Content -LiteralPath (Join-Path $stage 'installer\want-grammar.txt') -Value '0' -Encoding ASCII -NoNewline
+foreach ($s in 'pre-install.ps1', 'post-install.ps1', 'deploy.cmd', 'merge-local-dicts.ps1') {
+    $src = if ($s -eq 'merge-local-dicts.ps1') { Join-Path $RepoRoot 'scripts\merge-local-dicts.ps1' } else { Join-Path $RepoRoot ('installer\' + $s) }
     if (-not (Test-Path -LiteralPath $src)) { throw "缺少安装器脚本：$src" }
     Copy-Item -LiteralPath $src -Destination (Join-Path (Join-Path $stage 'installer') $s) -Force
 }

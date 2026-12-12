@@ -8,10 +8,30 @@
 
 patch:
 
+  # 音节内相邻两字母打反的容错：xin 打成 xni、shang 打成 shagn 这类
+  # 做法：把每个音节的「末两位互换」也登记成合法拼写（只增加约 400 个拼写，代价很小）
+  "speller/algebra/@before 0": derive/^(.+)([a-z])([a-z])$/$1$3$2/
+
+  # 中文拼音手误纠正（lua/zh_typo.lua）：插在 en_assist 之前
+  "engine/filters/@before 7": lua_filter@*zh_typo
+
+  # 想关掉中文手误纠正就改成 false，然后重新部署
+  zh_typo:
+    enabled: true
+
+  # 语法模型（librime-octagram）：文件 wanxiang-lts-zh-hans.gram 放在用户目录根
+  # 作用：拼长句时用 n-gram 搭配概率给候选排序（解决「我在像 / 我在想」这类同音歧义）
+  grammar/language: wanxiang-lts-zh-hans
+  grammar/collocation_max_length: 5
+  grammar/collocation_min_length: 2
+
   # 英文补全候选数（默认 6）
   "en_assist/max_cands": 6
 
   # 常用微调示例，按需取消注释：
+  #
+  # 关掉中文手误纠正
+  # "engine/filters/@before 7": null
   #
   # 关掉键盘误打纠正，只保留补全
   # "en_assist/enable_typo": false

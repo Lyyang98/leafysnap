@@ -1,7 +1,7 @@
 {
     "schema_version":  1,
-    "leafysnap_version":  "1.1.0",
-    "generated_at":  "2026-12-11T17:41:01+08:00",
+    "leafysnap_version":  "1.2.0",
+    "generated_at":  "2026-12-12T10:43:18+08:00",
     "note":  "source=local 的文件随仓库分发；source=rime_ice 的文件属于上游雾凇拼音，精简模式下由 scripts/fetch-upstream.ps1 自动补齐。",
     "sources":  {
                     "rime_ice":  {
@@ -32,10 +32,10 @@
                    "homepage":  "https://rime.im"
                },
     "counts":  {
-                   "total":  131,
-                   "local":  75,
+                   "total":  147,
+                   "local":  91,
                    "upstream":  56,
-                   "total_size":  53833164
+                   "total_size":  53437380
                },
     "files":  [
                   {
@@ -249,6 +249,18 @@
                       "sha256":  "21a65a9888a8f9192437d88fc670dd5e748dd7972bb433142bbbaea58caaccda"
                   },
                   {
+                      "path":  "domain_dicts/NOTICES.md",
+                      "source":  "local",
+                      "size":  5257,
+                      "sha256":  "395b50ce9a03c125f9a2357d77e4c4211252f12e83bafcbe774fe8701557035c"
+                  },
+                  {
+                      "path":  "domain_dicts/priority.dict.yaml",
+                      "source":  "local",
+                      "size":  338,
+                      "sha256":  "4f9e9d52a23c41037e5816ea82dfd9dcb80908410724f8efc2759bd09eee52a6"
+                  },
+                  {
                       "path":  "domain_dicts/README.md",
                       "source":  "local",
                       "size":  6394,
@@ -257,8 +269,8 @@
                   {
                       "path":  "domain_dicts/registry.json",
                       "source":  "local",
-                      "size":  3375,
-                      "sha256":  "4565c54d46cae9f5be6210f22fdaf524885f8fa014f489ed93556300f91c278b"
+                      "size":  3598,
+                      "sha256":  "8c2552449492f00cc58955e5ffcc4a1a2c632932db38fd7d46e100c0cc128537"
                   },
                   {
                       "path":  "domain_dicts/se.dict.yaml",
@@ -307,6 +319,12 @@
                       "source":  "local",
                       "size":  1591,
                       "sha256":  "bff8e3dab1963cad77ab24a0e8081ccb9da2030385da3408fc5017cc00797720"
+                  },
+                  {
+                      "path":  "domain_dicts/sources/priority.txt",
+                      "source":  "local",
+                      "size":  499,
+                      "sha256":  "cd7e138b2d637107e7a832f5c99e0695afce57bf9a05e10e97524ab65293fe99"
                   },
                   {
                       "path":  "domain_dicts/sources/se.txt",
@@ -461,8 +479,8 @@
                   {
                       "path":  "enword.dict.yaml",
                       "source":  "local",
-                      "size":  498811,
-                      "sha256":  "9997c26e02c1a6e76c8314e87ac5a68c76cb23eac8c2ae84e5ff49381d6a872b"
+                      "size":  177205,
+                      "sha256":  "7329bbc0f42a39c0bef0d6e10006fbfa762e022f76032ea8cbdbe68e8d5f8f21"
                   },
                   {
                       "path":  "enword.schema.yaml",
@@ -473,8 +491,8 @@
                   {
                       "path":  "leafysnap.custom.yaml",
                       "source":  "local",
-                      "size":  1002,
-                      "sha256":  "69a958174af5c80e015b56258bd64c1dd87123c7e2e8dd087f8660fdbe3e2043"
+                      "size":  1909,
+                      "sha256":  "7bc450d448ff9f9cb9a611b27516da8ff6c471d5d548dbb0bddc4b5f09f723da"
                   },
                   {
                       "path":  "leafysnap.schema.yaml",
@@ -587,8 +605,8 @@
                   {
                       "path":  "lua/en_words.lua",
                       "source":  "local",
-                      "size":  469108,
-                      "sha256":  "1562a9c5a02178da9527db40ba348853ea2bc204c698bfbe4ee2283c8710bdb3"
+                      "size":  162581,
+                      "sha256":  "70d162edc7593f2c706e068b8d22447d8e30e22c52661e458c690154e4ffde96"
                   },
                   {
                       "path":  "lua/force_gc.lua",
@@ -681,6 +699,18 @@
                       "sha256":  "3d1f9a1cda532e0c0eab9b774d727ab37c2a9e468e1219407c5c8fadb964b2e5"
                   },
                   {
+                      "path":  "lua/zh_typo.lua",
+                      "source":  "local",
+                      "size":  5268,
+                      "sha256":  "23b01d2db286c5f7f2fe9e469f6572d84ff08071375a1f641e46b23d42e4c193"
+                  },
+                  {
+                      "path":  "lua/zh_typo_index.lua",
+                      "source":  "local",
+                      "size":  128381,
+                      "sha256":  "c25f7791b6211b801c7ce63a5059fb2e708af8c64deddee20ba651846aef8f92"
+                  },
+                  {
                       "path":  "melt_eng.dict.yaml",
                       "source":  "rime_ice",
                       "size":  288,
@@ -691,6 +721,18 @@
                       "source":  "rime_ice",
                       "size":  9189,
                       "sha256":  "81d01938e2c06c6b8c1cef15fee21955e3d6878cfa78e46545fffc3f51769829"
+                  },
+                  {
+                      "path":  "moderation/moderation_dict.json",
+                      "source":  "local",
+                      "size":  20481,
+                      "sha256":  "14812539d5fe6db932800429b686a3ccb2791b70c63d3a6d0fb52dd0fd167e02"
+                  },
+                  {
+                      "path":  "moderation/README.md",
+                      "source":  "local",
+                      "size":  6460,
+                      "sha256":  "7f9f4ce7a9ccdaa57030334acfb61dc8d7dc64514d547347be27a2abf3bacfbd"
                   },
                   {
                       "path":  "opencc/emoji.json",
@@ -723,6 +765,12 @@
                       "sha256":  "e5e0c5740a0114fb560870d95ff1efffd0a3951496268b98c9e8a43fdc52b240"
                   },
                   {
+                      "path":  "README-定制说明.md",
+                      "source":  "local",
+                      "size":  21425,
+                      "sha256":  "393d73cd3e7a7002f674a3cb4c40f3ef2fb408ae56d9f929257347d7d37020cc"
+                  },
+                  {
                       "path":  "rime_ice.custom.yaml",
                       "source":  "local",
                       "size":  2084,
@@ -731,8 +779,8 @@
                   {
                       "path":  "rime_ice.dict.yaml",
                       "source":  "local",
-                      "size":  2288,
-                      "sha256":  "22ea53bbbcdf36969d2d326ed96f38387afee2c9abd7acd63a52724f9972b12c"
+                      "size":  2358,
+                      "sha256":  "1cd4f04c3d56d33c5ad243949ee3d5dcce34bbddfb39532170e539c774f0f366"
                   },
                   {
                       "path":  "rime_ice.schema.yaml",
@@ -771,6 +819,24 @@
                       "sha256":  "3b5197a6438d0bd0a82c995e746c6e63d637cf918b0a08a5729ce48629bcfcc8"
                   },
                   {
+                      "path":  "tools/fetch_grammar.mjs",
+                      "source":  "local",
+                      "size":  2621,
+                      "sha256":  "775253b81c0b8ff9482265bd60de7778b32763894b27dd8874aee5c960a138a6"
+                  },
+                  {
+                      "path":  "tools/fetch_oss_data.mjs",
+                      "source":  "local",
+                      "size":  4089,
+                      "sha256":  "cbd1ef9c0824ef4e39fb124040cb7fc9dcaebd35ca94a17d27f95061b4e5e953"
+                  },
+                  {
+                      "path":  "tools/ime_latency_compare.ps1",
+                      "source":  "local",
+                      "size":  6114,
+                      "sha256":  "df87937d3f969f8250b83c1ad13cadde4a4924b750e34b49c2e995d9ae3cc66c"
+                  },
+                  {
                       "path":  "tools/import_dict.py",
                       "source":  "local",
                       "size":  21980,
@@ -779,8 +845,8 @@
                   {
                       "path":  "tools/make_mixed_data.py",
                       "source":  "local",
-                      "size":  7007,
-                      "sha256":  "60c7fe5152fb99b2af3bb3d80ab3c197f04c1ad43ae9db203a6dc4072297755d"
+                      "size":  7590,
+                      "sha256":  "b8eccd1b202917374eed25d6e3bd89c5923e5119da30fa75ece7e6174802685f"
                   },
                   {
                       "path":  "tools/make_mixed_schema.py",
@@ -795,10 +861,28 @@
                       "sha256":  "d8a7f607ec65cee36d7c47e07465181d56baed994229b06452d32ab3e6e060df"
                   },
                   {
+                      "path":  "tools/make_zh_typo_index.py",
+                      "source":  "local",
+                      "size":  4741,
+                      "sha256":  "7cc3ebe8bef2bcb1f8803495b9e854506fcd3d46f16a4304b6052d87b50a2db5"
+                  },
+                  {
+                      "path":  "tools/measure_ime_latency.ps1",
+                      "source":  "local",
+                      "size":  4397,
+                      "sha256":  "afb852c476028403d434ae80750ccf298501a3bad4c49c225bf1aef826c8eb21"
+                  },
+                  {
+                      "path":  "tools/profile_keystrokes.py",
+                      "source":  "local",
+                      "size":  5637,
+                      "sha256":  "5d547c76e81ee5b06105fcbc3001f5b5f7df70dded878a94a2f78b42e4359b58"
+                  },
+                  {
                       "path":  "tools/selfcheck.py",
                       "source":  "local",
-                      "size":  6334,
-                      "sha256":  "1fe687f7b4723dd528089ee751f111d968e89c83cbf8c700598c830fe3894b20"
+                      "size":  8596,
+                      "sha256":  "c340fe6db420c1b751dc690ce58016b4bdb7bce3cae21ddca6d7e724f6f43edc"
                   },
                   {
                       "path":  "tools/test_adapt.py",
@@ -809,8 +893,20 @@
                   {
                       "path":  "tools/test_input.py",
                       "source":  "local",
-                      "size":  22370,
-                      "sha256":  "667ba7504e90c508f2705e9ae7daad52b1c5c14fdaacb017921ed5cafa4634b5"
+                      "size":  24493,
+                      "sha256":  "2ca57f93b6a420afa463e0638d5be69585fd6cefc808be8dab0411fabf69d701"
+                  },
+                  {
+                      "path":  "tools/test_msime_isolated.ps1",
+                      "source":  "local",
+                      "size":  6742,
+                      "sha256":  "71b11932b30356bcf563437b92f8948381cba106c0d320e58d212e5adbcbcb77"
+                  },
+                  {
+                      "path":  "tools/test_msime_typo.ps1",
+                      "source":  "local",
+                      "size":  3731,
+                      "sha256":  "dfeac8c06471075079aa4a8bf1d152b9ef28c914bf2c2d65926bf24f6645444b"
                   },
                   {
                       "path":  "weasel.custom.yaml",

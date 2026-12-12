@@ -5,6 +5,8 @@
 name: rime_ice
 version: "2026-01-26"
 import_tables:
+  # ==== PRIORITY（置顶覆盖，手工维护）：排在最前，同码时它的权重生效 ====
+  # - domain_dicts/priority   # 暂时停用：验证语法模型能否独立解决
   - cn_dicts/8105     # 字表
   # - cn_dicts/41448  # 大字表（按需启用）（启用时和 8105 同时启用并放在 8105 下面）
   - cn_dicts/base     # 基础词库
@@ -12,15 +14,15 @@ import_tables:
   - cn_dicts/tencent  # 腾讯词向量（大词库，部署时间较长）
   - cn_dicts/others   # 一些杂项
   # ==== DOMAIN DICTS BEGIN (由 tools/import_dict.py 维护，可手工注释某行来禁用)
-  - domain_dicts/ai                    # 人工智能 · 开源术语表+补充 · 529 词
-  - domain_dicts/finance               # 财经 · THUOCL+补充 · 297 词
-  - domain_dicts/it                    # 信息技术 · THUOCL+补充 · 268 词
-  - domain_dicts/law                   # 法律 · THUOCL · 396 词
-  - domain_dicts/mech                  # 机械设计 · 147 词
-  - domain_dicts/medical               # 医学 · THUOCL+补充 · 392 词
-  - domain_dicts/net_slang             # 网络流行语 · 维基/fcitx5 · 423 词
-  - domain_dicts/se                    # 软件工程 · 103 词
-  - domain_dicts/telecom               # 通信 · 97 词
+  - domain_dicts/ai                 # 人工智能 · 开源术语表+补充 · 529 词
+  - domain_dicts/finance            # 财经 · THUOCL+补充 · 297 词
+  - domain_dicts/it                 # 信息技术 · THUOCL+补充 · 268 词
+  - domain_dicts/law                # 法律 · THUOCL · 396 词
+  - domain_dicts/mech               # 机械设计 · 147 词
+  - domain_dicts/medical            # 医学 · THUOCL+补充 · 392 词
+  - domain_dicts/net_slang          # 网络流行语 · 维基/fcitx5 · 423 词
+  - domain_dicts/se                 # 软件工程 · 103 词
+  - domain_dicts/telecom            # 通信 · 97 词
   # ==== DOMAIN DICTS END ====
 
   # 建议把扩展词库放到下面，有重复词条时，最上面的权重生效

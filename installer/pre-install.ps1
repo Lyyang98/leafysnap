@@ -36,6 +36,14 @@ try {
     }
     if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null }
 
+    # 记录本机现有挂载与 registry，装完由 post-install.ps1 把包里没有的词库补回去
+    $merge = Join-Path (Split-Path -Parent $PSCommandPath) 'merge-local-dicts.ps1'
+    if (Test-Path -LiteralPath $merge) {
+        $snapFile = Join-Path $env:LOCALAPPDATA 'leafysnap\local-dicts.json'
+        try { & $merge -Action snapshot -TargetDir $TargetDir -SnapshotFile $snapFile | Out-Null }
+        catch { Say ("WARN: 记录本机词库失败：" + $_.Exception.Message) }
+    }
+
     $mf = Get-Content -LiteralPath $Manifest -Raw -Encoding UTF8 | ConvertFrom-Json
     Say ("INFO: 清单 v{0}，{1} 个文件" -f $mf.leafysnap_version, $mf.files.Count)
 

@@ -1,0 +1,14 @@
+{
+    "schema_version":  1,
+    "note":  "仓库收全部内容；这里列出的东西不进入安装包。个人词库由安装器 merge-local-dicts.ps1 兜底保留。",
+    "exclude_dicts":  [
+                          "priority"
+                      ],
+    "prune_comment_patterns":  [
+                                   "^\\s*#\\s*====\\s*PRIORITY"
+                               ],
+    "exclude_paths":  [
+                          "moderation",
+                          "wanxiang-lts-zh-hans.gram"
+                      ]
+}

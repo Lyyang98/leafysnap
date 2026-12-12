@@ -33,7 +33,8 @@
 [CmdletBinding()]
 param(
     [string]$Target,
-    [switch]$IncludeNew,
+    [switch]$IncludeNew,   # 已废弃：现在默认就收录新文件
+    [switch]$NoNew,       # 只同步清单里登记过的文件，不收录新建的
     [switch]$NoManifest,
     [switch]$DryRun
 )
@@ -63,10 +64,10 @@ $ExcludeDirPatterns = @('build', 'sync', '*.userdb', '_leafysnap-backup-*', '__p
 $IncludePatterns = @(
     '*.custom.yaml', '*.schema.yaml', '*.dict.yaml', '*.yaml', '*.txt', '*.json',
     'lua/*.lua', 'lua/*.db',
-    'domain_dicts/*.dict.yaml', 'domain_dicts/**/*.txt', 'domain_dicts/registry.json',
+    'domain_dicts/*.dict.yaml', 'domain_dicts/**/*.txt', 'domain_dicts/**/*.md', 'domain_dicts/registry.json',
     'opencc/*.json', 'opencc/*.txt',
     'data/**/*.txt', 'data/**/*.json',
-    'tools/*.py', 'docs/*.md'
+    'tools/*.py', 'tools/*.ps1', 'tools/*.mjs', 'docs/*.md', '*.md', 'moderation/*.json', 'moderation/*.md', 'moderation/**/*.json'
 )
 
 function Test-Excluded([string]$rel) {
@@ -138,7 +139,7 @@ if ($deleted.Count -gt 0) {
 }
 
 # ---------- 2. 新出现的配置文件 ----------
-if ($IncludeNew) {
+if (-not $NoNew) {
     $newOnes = @()
     $allFiles = Get-ChildItem -LiteralPath $Target -Recurse -File -Force -ErrorAction SilentlyContinue
     $known = @{}

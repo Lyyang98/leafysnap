@@ -24,3 +24,7 @@ desktop.ini
 *.tmp
 *.orig
 *.bak
+
+# 超大的外部模型（由 scripts/fetch-grammar.ps1 按需下载）
+*.gram
+*.dlm

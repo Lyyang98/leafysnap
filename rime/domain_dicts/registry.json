@@ -96,6 +96,19 @@
       "imported_at": "2026-12-11T14:37:03"
     },
     {
+      "name": "priority",
+      "title": "置顶权重覆盖",
+      "enabled": true,
+      "weight": 300000,
+      "entries": 1,
+      "file": "domain_dicts/priority.dict.yaml",
+      "mount": "domain_dicts/priority",
+      "sources": [
+        "domain_dicts/sources/priority.txt"
+      ],
+      "imported_at": "2026-12-12T00:05:34"
+    },
+    {
       "name": "se",
       "title": "软件工程",
       "enabled": true,

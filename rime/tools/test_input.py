@@ -398,6 +398,55 @@ def main(argv=None):
                show(cands, limit) if not ok or args.verbose else "")
         engine.destroy(sid)
 
+    # ---------- 2b. 句子选词（整句切分）----------
+    for keys, expect_first in [
+        ("wozaixiangyigeheshidelizi", "我在想一个合适的例子"),
+    ]:
+        sid = engine.session()
+        engine.type(sid, keys)
+        cands = (engine.context(sid) or {}).get("cands", [])
+        record("整句选词：%s → %s" % (keys, expect_first),
+               bool(cands) and cands[0] == expect_first,
+               show(cands, limit))
+        engine.destroy(sid)
+
+    # ---------- 2c. 拼音手误纠正（zh_typo）----------
+    typos = [
+        ("多打一个字母", "jintiann", "今天"),
+        ("漏打一个字母", "jintia", "今天"),
+        ("按错相邻键", "hintian", "今天"),
+        ("字母打反/错位", "jiantian", "今天"),
+        ("末尾多打", "zhidaoo", "知道"),
+    ]
+    for kind, keys, expect in typos:
+        sid = engine.session()
+        engine.type(sid, keys)
+        cands = (engine.context(sid) or {}).get("cands", [])
+        record("手误纠正 · %s：%s → %s 首选" % (kind, keys, expect),
+               bool(cands) and cands[0] == expect, show(cands, limit))
+        engine.destroy(sid)
+
+    # 纠错不能干扰正常输入
+    for keys, expect in [("jintian", "今天"), ("zhidao", "知道")]:
+        sid = engine.session()
+        engine.type(sid, keys)
+        cands = (engine.context(sid) or {}).get("cands", [])
+        record("正常输入不受纠错干扰：%s → %s 首选" % (keys, expect),
+               bool(cands) and cands[0] == expect, show(cands, limit))
+        engine.destroy(sid)
+
+    # ---------- 2d. 音节内字母打反（speller 容错）----------
+    for keys, expect in [
+        ("zheshixnideyitian", "这是新的一天"),   # xin 打成 xni
+        ("shagnban", "上班"),                    # shang 打成 shagn
+    ]:
+        sid = engine.session()
+        engine.type(sid, keys)
+        cands = (engine.context(sid) or {}).get("cands", [])
+        record("音节内打反：%s → %s 首选" % (keys, expect),
+               bool(cands) and cands[0] == expect, show(cands, limit))
+        engine.destroy(sid)
+
     # ---------- 3. emoji ----------
     sid = engine.session()
     engine.set_option(sid, "emoji", True)

@@ -129,6 +129,10 @@ def write_module(path, header, lines):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="生成中英混输方案所需的 Lua 数据模块")
     parser.add_argument("--check", action="store_true", help="只打印统计，不写文件")
+    parser.add_argument("--max-words", type=int, default=0,
+                        help="英文词表只保留权重最高的前 N 个；0 = 全留。"
+                             "注意：librime-lua 每键都会重新加载数据文件，体积直接决定按键延迟"
+                             "（实测约 3ms / 100KB）")
     args = parser.parse_args(argv)
 
     words = build_words()
@@ -140,6 +144,11 @@ def main(argv=None):
     print("英文单词：%d 条（含大小写写法）" % len(words))
     print("拼音音节：%d 个" % len(syls))
     print("样例：%s" % "、".join(list(words.values())[i][0] for i in range(min(8, len(words)))))
+
+    if args.max_words and len(words) > args.max_words:
+        top = sorted(words.items(), key=lambda kv: (-kv[1][1], kv[0]))[: args.max_words]
+        words = dict(top)
+        print("按 --max-words 裁剪：保留权重前 %d 条" % len(words))
 
     if args.check:
         return 0

@@ -54,6 +54,7 @@ DirExistsWarning=no
 
 [Tasks]
 Name: "installweasel"; Description: "没有安装小狼毫时自动安装（联网，可能弹一次 UAC）"; GroupDescription: "可选步骤："
+Name: "grammar"; Description: "下载万象语法模型（约 366 MB，CC BY 4.0，可跳过）"; GroupDescription: "可选步骤："
 
 [Files]
 ; ---- 配置树：与 %APPDATA%\Rime 同构，直接铺开 ----
@@ -62,6 +63,11 @@ Source: "{#Stage}\rime\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 ; ---- 部署用的辅助文件：放 %LOCALAPPDATA%\leafysnap，不污染配置目录 ----
 Source: "{#Stage}\installer\deploy.cmd";       DestDir: "{localappdata}\leafysnap"; Flags: ignoreversion
 Source: "{#Stage}\installer\post-install.ps1"; DestDir: "{localappdata}\leafysnap"; Flags: ignoreversion
+Source: "{#Stage}\installer\merge-local-dicts.ps1"; DestDir: "{localappdata}\leafysnap"; Flags: ignoreversion
+Source: "{#Stage}\installer\merge-local-dicts.ps1"; DestDir: "{tmp}"; Flags: dontcopy
+Source: "{#Stage}\installer\fetch-grammar.ps1"; DestDir: "{localappdata}\leafysnap"; Flags: ignoreversion
+Source: "{#Stage}\installer\external.json"; DestDir: "{localappdata}\leafysnap\upstream"; Flags: ignoreversion
+Source: "{#Stage}\installer\want-grammar.txt"; DestDir: "{tmp}"; Flags: dontcopy
 
 ; ---- 备份用的辅助文件：只在安装过程中解压到临时目录 ----
 Source: "{#Stage}\installer\pre-install.ps1";   DestDir: "{tmp}"; Flags: dontcopy

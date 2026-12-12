@@ -27,7 +27,9 @@ param(
     [string]$Version,
     [string]$OutDir,
     [ValidateSet('full', 'slim', 'both')]
-    [string]$Only = 'both'
+    [string]$Only = 'both',
+    [switch]$SkipPreflight,
+    [switch]$AutoSync
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,6 +46,25 @@ if (-not $Version) {
 }
 if (-not $OutDir) { $OutDir = Join-Path $RepoRoot 'dist' }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+
+# ---------- 0. 打包前检查：本机自定义词库 / 挂载 / registry 是否都进了仓库 ----------
+if (-not $SkipPreflight) {
+    $pf = Join-Path $PSScriptRoot 'preflight.ps1'
+    if (Test-Path -LiteralPath $pf) {
+        & $pf -RepoRoot $RepoRoot
+        if ($LASTEXITCODE -ne 0) {
+            if ($AutoSync) {
+                Write-Host ''
+                Write-Host '  本机与仓库不一致，先自动导出一次…' -ForegroundColor Yellow
+                & (Join-Path $PSScriptRoot 'export.ps1')
+                & $pf -RepoRoot $RepoRoot
+                if ($LASTEXITCODE -ne 0) { throw '自动导出后检查仍未通过，已停止打包。' }
+            } else {
+                throw '打包前检查未通过（见上）。先运行 .\scripts\export.ps1，或加 -AutoSync 让脚本自动同步。'
+            }
+        }
+    }
+}
 
 # 包里要带的项目文件（不含 rime/ 内容）
 $ProjectFiles = @(

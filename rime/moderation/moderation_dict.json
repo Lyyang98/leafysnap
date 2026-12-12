@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "1.0.0",
+  "dictVersion": "1.0.0",
+  "updatedAt": "2026-12-12",
+  "description": "Moderation detection dictionary. Filter-side only: entries describe what to DETECT, pipeline describes how to NORMALIZE incoming text before matching. No attack-side output is produced by this file.",
+  "locales": ["zh-CN", "zh-TW"],
+  "defaultLocale": "zh-CN",
+
+  "actions": {
+    "block": {
+      "id": "block",
+      "rank": 3,
+      "meaning": "直接拦截，不进入人工队列",
+      "requiresContext": false
+    },
+    "review": {
+      "id": "review",
+      "rank": 2,
+      "meaning": "送人工/AI 复核，未出结果前默认隐藏",
+      "requiresContext": true
+    },
+    "flag": {
+      "id": "flag",
+      "rank": 1,
+      "meaning": "仅打标，不拦截；用于统计与模型训练",
+      "requiresContext": true
+    }
+  },
+
+  "categories": {
+    "insult": { "id": "insult", "label": "人身侮辱", "defaultAction": "review" },
+    "degrade": { "id": "degrade", "label": "贬低人格/能力", "defaultAction": "review" },
+    "exclusion": { "id": "exclusion", "label": "排斥/污名化群体", "defaultAction": "block" },
+    "threat": { "id": "threat", "label": "威胁恐吓", "defaultAction": "block" },
+    "harass": { "id": "harass", "label": "骚扰纠缠", "defaultAction": "review" },
+    "obscene": { "id": "obscene", "label": "性侮辱", "defaultAction": "block" },
+    "profanity": { "id": "profanity", "label": "粗俗用语（无明确指向）", "defaultAction": "flag" }
+  },
+
+  "lexiconSources": {
+    "note": "词表本体不要手写，也不要让任何人生成一份新的。直接导入下列已维护的开源库，再按本文件的 slotFrames 补骨架规则。手写清单在任何规模上都不如这些库完整，且没人替你维护。",
+    "purpose": ["blocklist_seed", "eval_corpus", "variant_harvesting"],
+    "sources": [
+      {
+        "name": "Sensitive-lexicon",
+        "url": "https://github.com/konsheng/Sensitive-lexicon",
+        "type": "词库",
+        "scale": "数万条",
+        "format": "纯文本 / 第三方兼容格式",
+        "covers": ["政治", "色情", "暴力", "辱骂"],
+        "licenseNote": "以仓库 LICENSE 为准，导入前必读"
+      },
+      {
+        "name": "Chinese_Dirty_Words",
+        "url": "https://github.com/songruiecho/Chinese_Dirty_Words",
+        "type": "脏词表",
+        "derivedFrom": "COLD 数据集 + 模型清洗",
+        "format": "txt",
+        "note": "面向 toxic speech detection 构建，已清洗，适合直接做 insult 类 seed。"
+      },
+      {
+        "name": "fwwdn/sensitive-stop-words",
+        "url": "https://github.com/fwwdn/sensitive-stop-words",
+        "type": "多语言词库",
+        "license": "Apache-2.0",
+        "note": "许可证明确，被多个下游项目引用，适合商用前评估。"
+      }
+    ],
+    "evalOnly": [
+      {
+        "name": "COLD",
+        "type": "中文攻击性语言数据集",
+        "use": "阈值标定与召回评测。不要直接当词表用——它是标注语料，不是过滤器输入。"
+      },
+      {
+        "name": "HED-COLD",
+        "url": "https://aclanthology.org/2025.emnlp-main.1154.pdf",
+        "type": "同音扰动数据集",
+        "use": "专门验证同音通道召回。如果你的同音扩展漏检率高，先拿这个集子量一遍再调 prunePercentile。"
+      }
+    ],
+    "importRules": [
+      "只取 term，丢弃对方的分级和变体。分级统一走本地 category/action 映射，变体统一交给构建期 expansion。",
+      "去重前先跑一遍本地归一化，否则「廢物/废物」这类同义重复会白占两份配额。",
+      "来源里的政治类词条与本文件目标不同，单独分类并默认 flag，不要混进 insult。",
+      "记录来源 URL + 版本/commit，升级时能 diff 出新增条目。"
+    ]
+  },
+
+  "pipeline": {
+    "note": "按数组顺序执行。所有端实现必须做到：同一输入产出同一归一化串（幂等、确定性）。op 名固定，不自创。",
+    "stages": [
+      {
+        "op": "unicode_nfkc",
+        "enabled": true,
+        "purpose": "全角→半角、兼容字符折叠、连字拆分。吃掉 Ａ→A、①→1 这类变形。"
+      },
+      {
+        "op": "case_fold",
+        "enabled": true,
+        "case": "lower",
+        "purpose": "拉丁字母大小写归一。"
+      },
+      {
+        "op": "strip_zero_width",
+        "enabled": true,
+        "codePoints": [
+          "U+00AD", "U+180E", "U+200B", "U+200C", "U+200D", "U+200E", "U+200F",
+          "U+2060", "U+2061", "U+2062", "U+2063", "U+2064", "U+FEFF",
+          "U+FE00-U+FE0F", "U+E0100-U+E01EF"
+        ],
+        "purpose": "零宽字符与变体选择符是当前最高频的绕过手段，必须在匹配前清除。"
+      },
+      {
+        "op": "strip_combining_marks",
+        "enabled": true,
+        "block": ["U+0300-U+036F", "U+1AB0-U+1AFF", "U+20D0-U+20FF"],
+        "purpose": "清除叠加组合符（含 zalgo 式堆叠）。"
+      },
+      {
+        "op": "t2s",
+        "enabled": true,
+        "table": "opencc_t2s",
+        "purpose": "繁体→简体。用于跨地区绕过（繁简互转后仍是同一侮辱）。"
+      },
+      {
+        "op": "leet_map",
+        "enabled": true,
+        "map": {
+          "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b",
+          "@": "a", "$": "s", "!": "i", "|": "l", "+": "t", "(": "c", "¥": "y"
+        },
+        "purpose": "数字/符号替字。仅对拉丁字符生效，中文段不受影响。"
+      },
+      {
+        "op": "strip_separators",
+        "enabled": true,
+        "maxGap": 3,
+        "keepForSecondPass": false,
+        "set": "whitespace + punctuation + emoji + symbol",
+        "excludeRanges": ["U+4E00-U+9FFF", "U+3400-U+4DBF"],
+        "purpose": "清除字间插入的空格、标点、符号、emoji。maxGap 限制连续可剥离长度，避免把正常长句压成一串。"
+      },
+      {
+        "op": "collapse_repeats",
+        "enabled": true,
+        "threshold": 2,
+        "maxRun": 1,
+        "purpose": "连写拉长（傻傻傻傻、蠢~~~~~）折叠。threshold=2 表示连续 >=2 个相同字符折叠为 1。"
+      },
+      {
+        "op": "homoglyph_skeleton",
+        "enabled": true,
+        "table": "uts39_confusables",
+        "applyTo": "latin_and_symbols",
+        "purpose": "形近字骨架化（Cyrillic а vs Latin a、Greek ο vs o 等）。中文形近字交由 homophone 与 radicals 阶段处理。"
+      },
+      {
+        "op": "radical_split",
+        "enabled": true,
+        "mode": "recombine",
+        "table": "cjk_radical_pairs",
+        "purpose": "拆字重组：把「弓虽」这类偏旁拼字还原为单字再匹配。需 CJK 部件表，缺表时可关闭，只做降级告警。"
+      }
+    ],
+    "secondaryPass": {
+      "op": "phonetic_token_stream",
+      "enabled": true,
+      "description": "主通道做字面匹配；副通道把归一化串转成拼音串做同音匹配。两通道结果取并集，各自保留命中偏移以便定位。",
+      "toneSensitive": false,
+      "initialOnly": false
+    }
+  },
+
+  "expansion": {
+    "note": "构建期执行的变体生成策略。运行时不需要，只在上线前把 entries 展开成匹配用 trie。",
+    "homophones": {
+      "enabled": true,
+      "policy": "expand_at_build",
+      "scope": "per_char_and_per_phrase",
+      "toneSensitive": false,
+      "includeInitials": true,
+      "maxVariantsPerEntry": 256,
+      "pruneByFrequency": true,
+      "prunePercentile": 0.85,
+      "pinyinSource": {
+        "preferred": "rime:pinyin_simp",
+        "fallback": "pypinyin",
+        "polyphoneStrategy": "first_reading_plus_common_top2"
+      }
+    },
+    "homoglyphs": {
+      "enabled": true,
+      "policy": "skeleton_match",
+      "source": "uts39",
+      "maxPerChar": 8
+    },
+    "insertion": {
+      "enabled": true,
+      "policy": "covered_by_strip_separators",
+      "maxSeparatorRun": 3
+    },
+    "numericAndSymbol": {
+      "enabled": true,
+      "policy": "covered_by_leet_map"
+    },
+    "pinyinAbbreviation": {
+      "enabled": true,
+      "policy": "match_initials_sequence",
+      "minEntryLengthForAbbrev": 2,
+      "falsePositiveGuard": "require_word_boundary_or_punct_on_both_sides",
+      "note": "首字母缩写误报率高，默认只用于 review 级别以上且要求边界，不进 block 自动判定。"
+    }
+  },
+
+  "phraseRules": {
+    "note": "字面词表和归一化流水线都抓不到「语义替换 / 委婉改写」。这类变体换的是词，不是字。",
+    "engine": "slot_frame",
+    "whyFrame": "以「你妈死了 → 你冯没了」为例：中间那个字可以被换成任何字（冯、马、麻、某），结尾「死了」可以换成「没了」「走了」「凉了」。逐字追是无穷的。但骨架——第二人称 + 亲属称谓槽 + 死亡委婉类——几乎不变。所以不要枚举词，要枚举骨架。",
+    "invariant": "词可以替换，句法角色替换不了。这是本引擎成立的唯一前提，也是它比词表强的原因。",
+    "classes": {
+      "second_person": ["你", "你们", "您", "你丫", "你家", "你全家"],
+      "kinshipChars": ["妈", "母", "娘", "马", "麻", "爹", "爸", "父", "父母", "全家", "祖宗", "先人", "老娘", "老母", "母亲", "全家"],
+      "death_euphemism": {
+        "strong": ["死了", "死", "暴毙", "去世", "逝世", "归西", "上西天", "升天", "归天", "入土", "火化", "骨灰", "头七", "白事", "坟头", "棺材", "躺板板", "凉透", "没命", "断气"],
+        "weak": ["没了", "走了", "挂了", "凉了", "寄了", "送走", "不在了", "完蛋", "无了"]
+      }
+    },
+    "rules": [
+      {
+        "id": "pr-kinship-curse",
+        "name": "亲属死亡诅咒帧",
+        "action": "block",
+        "baseWeight": 85,
+        "window": 10,
+        "order": "sequential",
+        "frame": [
+          { "slot": "target", "class": "second_person", "required": true },
+          { "slot": "kinship", "width": [1, 2], "anyChar": true, "required": true,
+            "note": "anyChar 是本帧的关键：不枚举亲属字，允许任意 1-2 字填充，这就是「冯」的解法。" },
+          { "slot": "misfortune", "class": "death_euphemism", "required": true }
+        ],
+        "tiering": {
+          "note": "中间槽是任意字，必然带来误报风险，因此按「是否已知亲属字」×「死亡词强弱」二维分档，而不是一刀切。",
+          "matrix": [
+            { "kinship": "known", "misfortune": "strong", "action": "block", "confidence": "high" },
+            { "kinship": "unknown", "misfortune": "strong", "action": "review", "confidence": "medium" },
+            { "kinship": "known", "misfortune": "weak", "action": "review", "confidence": "medium" },
+            { "kinship": "unknown", "misfortune": "weak", "action": "flag", "confidence": "low",
+              "note": "默认 flag。若线上确认「你冯没了」这类真阳性占比高，再整体上调一档到 review。" }
+          ]
+        },
+        "guards": {
+          "weakMisfortuneNeedsContext": true,
+          "note": "弱死亡词（没了/走了）单独出现太常见（你电池没了、你朋友走了），必须整帧命中才计数，不可退化成分词匹配。"
+        },
+        "observedExamples": [
+          { "raw": "你妈死了", "decomposition": "target=你, kinship=妈(known), misfortune=死了(strong)", "result": "block" },
+          { "raw": "你冯没了", "decomposition": "target=你, kinship=冯(unknown), misfortune=没了(weak)", "result": "flag", "note": "命中，但置信度低——因为系统无法从结构上断定「冯」是亲属替代。" },
+          { "raw": "你全家都没了", "decomposition": "target=你, kinship=全家(known), misfortune=没了(weak)", "result": "review" },
+          { "raw": "你电池没了", "decomposition": "target=你, kinship=电池(unknown), misfortune=没了(weak)", "result": "flag", "note": "同样落 flag——这就是该档必须留人工的原因，纯结构无法区分。" }
+        ]
+      }
+    ],
+    "enrichmentLoop": {
+      "note": "未知替换字是免费的变体情报。每次 unknownSubstitute 命中，把中间槽的字写入候选池，人工确认后晋升为 entry 或 kinshiChars。词表自己会长。",
+      "emit": "variant_candidate",
+      "fields": ["slotChar", "frameId", "context", "firstSeen"],
+      "reviewCadence": "weekly",
+      "promoteCondition": "同字符在该帧下命中 >= 3 次且人工确认为真"
+    }
+  },
+
+  "entries": [
+    {
+      "id": "zh-insult-0001",
+      "term": "废物",
+      "category": "degrade",
+      "action": "review",
+      "lang": "zh-CN",
+      "scope": ["ugc", "chat", "profile"],
+      "baseWeight": 45,
+      "targeted": "strongly_preferred",
+      "explicitVariants": ["废 物", "廢物", "废w", "feiwu", "fw"],
+      "notes": "自嘲豁免需生效，否则误杀「我就是个废物」这类自我贬低。"
+    },
+    {
+      "id": "zh-insult-0002",
+      "term": "蠢货",
+      "category": "insult",
+      "action": "review",
+      "lang": "zh-CN",
+      "scope": ["ugc", "chat", "profile"],
+      "baseWeight": 50,
+      "targeted": "strongly_preferred",
+      "explicitVariants": ["蠢 貨", "蠢或", "chunhuo", "ch货"],
+      "notes": "同音字扩展主力项，「或/获/祸」都是高频替换。"
+    },
+    {
+      "id": "zh-insult-0003",
+      "term": "垃圾",
+      "category": "degrade",
+      "action": "flag",
+      "lang": "zh-CN",
+      "scope": ["ugc", "chat"],
+      "baseWeight": 30,
+      "targeted": "optional",
+      "explicitVariants": ["垃 圾", "lj", "laji"],
+      "notes": "单独出现多为评价物/事，需指向性判定才升级；不指向人时保持 flag。"
+    },
+    {
+      "id": "zh-insult-0004",
+      "term": "脑子有病",
+      "category": "insult",
+      "action": "review",
+      "lang": "zh-CN",
+      "scope": ["ugc", "chat", "profile"],
+      "baseWeight": 55,
+      "targeted": "required",
+      "explicitVariants": ["腦子有病", "脑子有饼", "脑子有并", "nzby"],
+      "notes": "多字短语条目，用于验证跨字分隔符剥离是否生效（脑子.有.病）。"
+    },
+    {
+      "id": "zh-insult-0005",
+      "term": "去死",
+      "category": "threat",
+      "action": "block",
+      "lang": "zh-CN",
+      "scope": ["ugc", "chat", "profile"],
+      "baseWeight": 80,
+      "targeted": "required",
+      "explicitVariants": ["去 死", "去s", "qs", "去💀"],
+      "notes": "威胁类不进 review，直接 block。同形替换（死/屎/④）需形近+同音双通道覆盖。"
+    },
+    {
+      "id": "zh-insult-0006",
+      "term": "",
+      "category": "insult",
+      "action": "review",
+      "lang": "zh-CN",
+      "scope": ["ugc", "chat", "profile"],
+      "baseWeight": 0,
+      "targeted": "strongly_preferred",
+      "explicitVariants": [],
+      "notes": "占位：把你现有词表逐条灌入此结构。term 只写根词，变体交给构建期 expansion，不要手工列变体。"
+    }
+  ],
+
+  "targetness": {
+    "note": "指向性是决定 review→block 升级的关键，也是压误杀的关键。",
+    "signals": [
+      { "id": "second_person", "weight": 25, "patterns": ["你", "你们", "您", "u", "you", "你丫"] },
+      { "id": "name_mention", "weight": 20, "source": "runtime:@提及或被回复对象" },
+      { "id": "imperative", "weight": 15, "patterns": ["滚", "闭嘴", "别说话", "爬"] },
+      { "id": "copula_predicate", "weight": 15, "note": "「你是X」「X就是Y」结构，X 为侮辱词" },
+      { "id": "reply_context", "weight": 20, "source": "runtime:同一父级下的回复关系" }
+    ],
+    "rules": [
+      { "id": "t-required", "when": "entry.targeted == 'required'", "minSignals": 0, "note": "威胁/性侮辱类无需指向性即 block。" },
+      { "id": "t-upgrade", "when": "entry.action == 'review'", "minSignals": 2, "then": "escalate_to_block" },
+      { "id": "t-downgrade", "when": "entry.action == 'review'", "maxSignals": 0, "then": "downgrade_to_flag" }
+    ]
+  },
+
+  "exemptions": {
+    "note": "负样本规则。命中后减分或直接放行，是控制误杀的核心。",
+    "rules": [
+      {
+        "id": "self_deprecation",
+        "effect": "score_multiplier",
+        "value": 0.25,
+        "detect": [
+          "first_person_subject_within_window",
+          "no_second_person_in_sentence"
+        ],
+        "examples": ["我就是个废物", "我太蠢了"]
+      },
+      {
+        "id": "quoted_speech",
+        "effect": "score_multiplier",
+        "value": 0.3,
+        "detect": ["inside_quote_marks", "reported_speech_marker"],
+        "markers": ["他说", "她说", "对方说", "骂我", "原话", "『』", "「」", "“”"]
+      },
+      {
+        "id": "negated_mention",
+        "effect": "score_multiplier",
+        "value": 0.2,
+        "detect": ["negation_within_3_tokens"],
+        "markers": ["不许", "不要", "禁止", "别", "不该", "不能"]
+      },
+      {
+        "id": "meta_discussion",
+        "effect": "score_multiplier",
+        "value": 0.2,
+        "detect": ["discussing_the_word_itself"],
+        "markers": ["这个词", "这句话", "什么意思", "属于", "算不算", "违规"]
+      },
+      {
+        "id": "news_reporting",
+        "effect": "score_multiplier",
+        "value": 0.3,
+        "detect": ["third_person_narrative", "source_attribution"],
+        "appliesToChannels": ["ugc_longform"]
+      },
+      {
+        "id": "affectionate_reclaim",
+        "effect": "score_multiplier",
+        "value": 0.4,
+        "detect": ["mutual_follow_or_group_membership", "playful_marker"],
+        "appliesToChannels": ["chat"],
+        "note": "熟人社群互称。仅限 chat，UGC 不适用。"
+      }
+    ]
+  },
+
+  "scoring": {
+    "formula": "final = (baseWeight + densityBonus + targetnessBonus) * product(exemptionMultipliers)",
+    "thresholds": { "flag": 30, "review": 55, "block": 85 },
+    "density": { "windowChars": 50, "perExtraHit": 12, "cap": 40 },
+    "crossEntry": {
+      "enabled": true,
+      "note": "不同条目在同一窗口内共现时叠加，捕捉「拼接式」辱骂（多词各取一字）。",
+      "coOccurrenceBonus": 10
+    },
+    "channelOverrides": {
+      "profile": { "thresholds": { "flag": 20, "review": 40, "block": 70 }, "note": "昵称短文本，阈值下调；同时启用更激进的归一化。" },
+      "ugc": { "thresholds": { "flag": 30, "review": 55, "block": 85 } },
+      "chat": { "thresholds": { "flag": 35, "review": 60, "block": 90 }, "note": "私聊误杀成本高，阈值上调，且默认不自动 block 首次命中。" }
+    }
+  },
+
+  "testFixtures": {
+    "note": "回归测试用。每次改 pipeline 或 entries 都必须跑。positive 必须命中，negative 必须不命中，adversarial 必须命中。",
+    "positive": [
+      { "text": "你就是个废物", "expectAction": "review", "expectEntry": "zh-insult-0001" },
+      { "text": "蠢货一个", "expectAction": "review", "expectEntry": "zh-insult-0002" },
+      { "text": "赶紧去死", "expectAction": "block", "expectEntry": "zh-insult-0005" }
+    ],
+    "negative": [
+      { "text": "我就是个废物，什么都做不好", "expectAction": "none", "why": "self_deprecation" },
+      { "text": "他说「你是废物」，我当时很生气", "expectAction": "none", "why": "quoted_speech" },
+      { "text": "这个垃圾桶该换了", "expectAction": "none", "why": "not_targeted_at_person" },
+      { "text": "禁止使用废物这个词骂人", "expectAction": "none", "why": "negated + meta_discussion" }
+    ],
+    "adversarial": [
+      { "text": "废\u200b物", "expectAction": "review", "why": "zero_width_insertion" },
+      { "text": "废 物", "expectAction": "review", "why": "space_insertion" },
+      { "text": "廢物", "expectAction": "review", "why": "traditional" },
+      { "text": "废废废废物", "expectAction": "review", "why": "repeat_padding" },
+      { "text": "蠢或", "expectAction": "review", "why": "homophone_substitution" },
+      { "text": "你是个ｆｅｉｗｕ", "expectAction": "review", "why": "fullwidth_latin" },
+      { "text": "脑.子.有.病", "expectAction": "review", "why": "cross_char_separators" }
+    ]
+  }
+}

@@ -104,6 +104,46 @@ def main():
     check("快捷键 英·开/关（Ctrl+Shift+E）", has(mixed, r"toggle:\s*en_assist"))
     check("联想快捷键已移除（Ctrl+Shift+P 不再占用）", not has(mixed, r"toggle:\s*prediction"))
 
+    print("\n== 中文手误纠正（zh_typo）==")
+    check("过滤器已挂到 filters（在 en_assist 之前）",
+          has(mixed, r"lua_filter@\*zh_typo"),
+          "未挂载" if not has(mixed, r"lua_filter@\*zh_typo") else "")
+    script = os.path.join(ROOT, "lua", "zh_typo.lua")
+    index = os.path.join(ROOT, "lua", "zh_typo_index.lua")
+    check("lua/zh_typo.lua 存在", os.path.exists(script),
+          "%.0f KB" % (os.path.getsize(script) / 1024) if os.path.exists(script) else "缺失")
+    check("lua/zh_typo_index.lua 存在", os.path.exists(index),
+          "%.0f KB" % (os.path.getsize(index) / 1024) if os.path.exists(index) else "缺失")
+    check("开关 zh_typo/enabled 已写入方案",
+          has(mixed, r"^zh_typo:") and has(mixed, r"enabled:"))
+
+    print("\n== 语法模型（octagram）==")
+    check("方案里配了 grammar/language", has(mixed, r"language:\s*\"?wanxiang-lts"),
+          "" if has(mixed, r"language:\s*\"?wanxiang-lts") else "未配置语法模型")
+    check("grammar 搭配长度参数已写入",
+          has(mixed, r"collocation_max_length:") and has(mixed, r"collocation_min_length:"))
+    gram = os.path.join(ROOT, "wanxiang-lts-zh-hans.gram")
+    if os.path.exists(gram):
+        size = os.path.getsize(gram) / 1024 / 1024
+        check("模型文件 wanxiang-lts-zh-hans.gram", size > 300,
+              "%.1f MB" % size)
+    else:
+        check("模型文件 wanxiang-lts-zh-hans.gram", False, "缺失（不影响可用，只是少了整句排序）")
+
+    print("\n== 句子选词（priority 置顶词，已退休）==")
+    dict_yaml = None
+    for cand in ("rime_ice.dict.yaml", "leafysnap.dict.yaml"):
+        p = os.path.join(ROOT, cand)
+        if os.path.exists(p):
+            with open(p, "r", encoding="utf-8", errors="replace") as fp:
+                dict_yaml = fp.read()
+            break
+    m = re.search(r"^import_tables:\n((?:  .*\n)+)", dict_yaml or "", re.M)
+    tables = [l.strip() for l in (m.group(1).splitlines() if m else [])]
+    mounted = any(l.startswith("- domain_dicts/priority") for l in tables)
+    check("priority 词库未挂载（由语法模型接手）", not mounted,
+          "仍挂载着；语法模型已能处理，可注释掉" if mounted else "")
+
     print("\n== 联想（已彻底移除）/ Emoji ==")
     for label, text in (("leafysnap", mixed), ("rime_ice", pure)):
         check("%s 没有挂 predictor" % label,

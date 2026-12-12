@@ -151,6 +151,32 @@ try {
         exit 3
     }
 
+    # ---- 2.5 把包里没有的本机词库补回挂载与 registry ----
+    $merge = Join-Path (Split-Path -Parent $PSCommandPath) 'merge-local-dicts.ps1'
+    $snapFile = Join-Path $env:LOCALAPPDATA 'leafysnap\local-dicts.json'
+    if ((Test-Path -LiteralPath $merge) -and (Test-Path -LiteralPath $snapFile)) {
+        try {
+            $mergeOut = & $merge -Action apply -TargetDir $TargetDir -SnapshotFile $snapFile 2>&1
+            foreach ($line in $mergeOut) { Say ("  merge: " + $line) }
+        } catch {
+            Say ("WARN: 合并本机词库失败：" + $_.Exception.Message)
+        }
+    }
+
+    # ---- 2.6 万象语法模型（安装器里勾了才下）----
+    $wantGram = Join-Path $env:LOCALAPPDATA 'leafysnap\want-grammar.txt'
+    $fetchGram = Join-Path (Split-Path -Parent $PSCommandPath) 'fetch-grammar.ps1'
+    if ((Test-Path -LiteralPath $wantGram) -and (Test-Path -LiteralPath $fetchGram)) {
+        $flag = (Get-Content -LiteralPath $wantGram -Raw -ErrorAction SilentlyContinue).Trim()
+        if ($flag -eq '1') {
+            Say 'INFO: 下载万象语法模型（约 366 MB，可能要好几分钟）'
+            try {
+                $out = & $fetchGram -Target $TargetDir 2>&1
+                foreach ($line in $out) { Say ("  grammar: " + $line) }
+            } catch { Say ("WARN: 语法模型下载失败：" + $_.Exception.Message) }
+        }
+    }
+
     # ---- 3. 重新部署 ----
     $deployer = Join-Path $weaselDir 'WeaselDeployer.exe'
     $prism = Join-Path $TargetDir 'build\leafysnap.prism.bin'

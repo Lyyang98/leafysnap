@@ -69,6 +69,7 @@ param(
     [switch]$NoBackup,
     [switch]$NoVerify,
     [switch]$Test,
+    [switch]$WithGrammar,
     [switch]$DryRun,
     [switch]$Force
 )
@@ -405,6 +406,13 @@ try {
         Write-Step '手动安装：https://rime.im/download/'
     }
 
+    # ---------- 3.5 记录本机自有词库（安装包之外的要保住）----------
+    $localDictSnapshot = Join-Path $env:TEMP ("leafysnap-local-dicts-{0}.json" -f $script:StartTime.ToString('yyyyMMdd-HHmmss'))
+    $mergeScript = Join-Path $script:RepoRoot 'scripts\merge-local-dicts.ps1'
+    if (-not $DryRun -and (Test-Path -LiteralPath $mergeScript) -and (Test-Path -LiteralPath $target)) {
+        try { & $mergeScript -Action snapshot -TargetDir $target -SnapshotFile $localDictSnapshot | Out-Null } catch { }
+    }
+
     # ---------- 4. 备份 ----------
     Write-Head '备份会被覆盖的旧配置'
     $backupDir = $null
@@ -478,6 +486,26 @@ try {
         $bytes += (Get-Item -LiteralPath $src).Length
     }
     Write-Ok ("写入 {0} 个文件（{1}），内容相同跳过 {2} 个" -f $copied, (Format-Size $bytes), $same)
+
+    # ---------- 5.5 把包里没有的本机词库补回挂载与 registry ----------
+    if (-not $DryRun -and (Test-Path -LiteralPath $localDictSnapshot) -and (Test-Path -LiteralPath $mergeScript)) {
+        Write-Head '保留本机自有词库'
+        & $mergeScript -Action apply -TargetDir $target -SnapshotFile $localDictSnapshot
+    }
+
+    # ---------- 5.6 万象语法模型（366 MB，默认不下载）----------
+    if ($WithGrammar -and -not $DryRun) {
+        Write-Head '下载万象语法模型'
+        $fg = Join-Path $script:RepoRoot 'scripts\fetch-grammar.ps1'
+        if (Test-Path -LiteralPath $fg) {
+            & $fg -Target $target
+            if ($LASTEXITCODE -ne 0) {
+                Write-Warn2 '语法模型没下成；不影响打字，之后可手动运行 scripts\fetch-grammar.ps1'
+            }
+        } else {
+            Write-Warn2 "找不到 scripts\fetch-grammar.ps1，跳过"
+        }
+    }
 
     # ---------- 6. 重新部署 ----------
     if ($NoDeploy) {

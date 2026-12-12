@@ -1,0 +1,15 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 领域词库：置顶权重覆盖
+# 由 tools/import_dict.py 生成，请勿直接手改；改完源词表后重新导入。
+# 源文件与导入参数记录在 domain_dicts/registry.json。
+---
+name: priority
+version: "2026-12-12"
+sort: by_weight
+columns:
+  - text
+  - weight
+...
+想一个	300000
